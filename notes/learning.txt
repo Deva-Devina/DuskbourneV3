@@ -1,0 +1,162 @@
+
+What I need to learn:
+* A broad knowledge of C++ and the STL
+* An ability to wrote code that's robust and readable
+* A solid understanding of algorithms and data structures
+* A good understanding of object-oriented programming practices
+* A pragmatic attitude towards development and a willingness to take a "bottom-up" approach to solving problems
+* An understanding of how to test code and how to code defensively (i.e. using the language features of C++ to minimize the possibility of defects and force the compiler and linker to tell you when certain classes of problems occur)
+* A willingness to let the profiler drive performance optimizations, to find out where optimization is really necessary before attempting to optimize, and to look at big-picture algorithmic optimizations before trying to resort to fancy tricks and hand-coded assembly
+* An understanding of how to use memory resources efficiently
+* A broad understanding of the overall architecture of a modern game engine
+* A solid understanding of the 3D math techniques needed in all areas of game engineering
+* An ability to communicate and to work well on a team
+
+AI Developer Interview Questions:
+Behavioral AI
+    -What's the difference between a finite state machine (FSM) and a hierarchical finite state machine (HFSM)? Give an example of a hierarchical state machine with functionality that you could not easily replicate in a non-hierarchical FSM.
+
+    -What are some of the limitations of state machines? When is the use of state machines appropriate, and when are they insufficient to generate the kinds of behaviors you need in a game?
+
+    -What is a decision tree? When would you want to use one? What are its performance characteristics? How can you generate a decision tree automatically from a pre-existing data set? Is it feasible to do this at runtime, and has it been done in a commercial game before? When and why would you want to do this, and how would the data need to be organized to make this possible?
+
+    -You're developing a boss encounter in a 3D platformer game, and the boss has 15 different attacks. The game designers have asked you to make sure that the player sees as many of those 15 attacks as possible during the encounter, and that he seldom or never sees the same attack twice in a row. What are some ways you can do this? What does the attack selection algorithm look like in this case? Keep in mind that not all attacks are possible all the time -- for example, the boss has a melee attack that he can only do when the player is very close, and a bombardment attack he can only do when the player is far away.
+
+    -In one room in your game, there's an elevator that AIs will need to use to escape from the player. In order to use the elevator, they have to walk over to a special button on the wall, press it to summon the elevator, then walk into the elevator and press another button to tell it to ascend. How would you design a system to make sure AIs can do all of these things in the proper order? If you have 3 AIs in the room, how would you design the system to make sure they can all escape in the elevator at the same time? What happens if one of them dies while they're trying to do this, and how do you make sure the other AIs don't get stuck waiting for that dead AI?
+
+    -You're in charge of implementing a stealth game similar to Thief: The Dark Project, and you need guards in your game that have imperfect vision and hearing and inhabit dimly-lit castles, and they can search the area for the player if they think there's an intruder around. How do you model the sensory systems of these guards, and how do you aggregate auditory, visual, and other kinds of stimuli in this system? How do you implement the various alert states for the guards, and why?
+
+    -What is planning? How is it used, and what are its advantages? Is it feasible to use planning in real-time games? If so, name any titles where planning has been used for any part of the AI. Describe the architecture of a planning-based AI system for any genre of game.
+
+    -You're working on a game that involves enemy wizards dueling each other. Each wizard has at least a dozen different spells at his disposal -- some of them simply inflict damage, while others will temporarily stun or immobilize an enemy, slow him, prevent him from casting spells for a brief duration, teleport the caster a short distance, or give the caster a temporary shield. A wizard can only cast one spell at a time, but each spell has a fixed cooldown (time before it can be cast again) and an associated mana cost (assume no mana regeneration). Describe some ways you might implement a competent AI system for a wizard.
+
+Spatial Reasoning
+    -Using the example of the Thief-like AI system in the previous section, how do you implement the 'search for player' behavior for the guards, and get them to search an area in a believable fashion? How do you make sure this searching behavior isn't too challenging for players, and ensure that it's usually possible for the player to escape the search if he plays the game well?
+
+    -You're tasked with implementing a computer player for a real-time strategy (RTS) game. Assuming that there is no fog-of-war, how do you implement a system to allow the computer player to determine what parts of the map are controlled by enemy players, and which parts are open to easy exploitation? How do you identify the choke points on the map? How do you find the boundary between the parts of the map under your control and the parts of the map controlled by enemy players? How do you detect an impending enemy attack or a change in an enemy's offensive posture?
+
+    -You have an AI player in an RTS game that occasionally needs to send scouts out onto the map to perform reconaissance. Designers want each scout to move around semi-randomly, exploring various parts of the map, particularly those that have been seen the least recently. Assume that the game is grid-based and has a fog-of-war feature. Also assume that the scouts are very cheap and dispensable, and it's OK for them to walk into the enemy base or other dangerous areas. How would you implement the system to decide where the scouts should go? What sort of data structure do you need to support this? How can you ensure that the scouts do a good job of exploring the map thoroughly? What are the performance characteristics of your approach? Is there any risk of scouts getting stuck trying to go somewhere that isn't even accessible?
+
+    Steering
+
+    -How does a flocking-based steering system work? What are the components of a flocking-based steering system, and how are they combined? When does flocking-based steering break down or produce undesirable results? Are there any performance implications of the standard flocking model as described by Craig Reynolds, and if so, what are some ways to address them?
+
+    -What are attractors and repulsors? How do they interact with a steering system? When are they useful, and what are their limitations? When can they be used for obstacle avoidance, and when are they insufficient?
+
+    -As you're starting work on your game, one of your colleagues suggests avoiding pathfinding completely, and just using potential fields for pathfinding and navigation. He suggests that you just overlay a big 2D grid over the world, with each cell indicating the distance to the nearest obstacle. Is his idea feasible? Why or why not? When would it cause problems? Regardless of the answer to that question, what are some of the other ways that such a system could be used?
+
+    -You're implementing a medieval strategy game in which pikemen should always walk in front of archers, and catapults should always be behind the archers. Explain how you could implement the movement system to ensure that you keep pikemen in front and catapults in the rear as much as possible. Explain how your answer might be different depending on whether or not the units simply need to end up in that configuration when they reach that destination, or if they need to maintain that formation while moving.
+
+    -You're tasked with implementing a crowd that walks around the streets of a city. Describe some ways you could implement this in a fast and efficient manner. How do you ensure that crowd members don't touch each other while moving? How do you get crowd members to get out of each others way, and ensure that no two crowd members can get stuck trying to get around each other?
+
+    -Imagine that you need to extend the previous example so that the crowd runs away when any sort of combat incident occurs. How do you get them to run away from the violence? How do you make sure the crowd doesn't immediately fill in this area again? How do you ensure that the crowd does eventually "forget" about this incident and return to fill the area?
+
+    -There's a hovercraft in your game, and the designers want the hovercraft to move along a linear sequence of connected waypoints. It should move to a waypoint, stop, fire at the player for a few seconds, and then randomly move to either the next or previous point in the sequence, taking 4 or 5 seconds to reach the waypoint it's selected. How do you control the movement of the hovercraft to make its movement as natural and believable as possible? Is it necessary to use physics to implement this, and if so, why?
+
+Pathfinding and Navigation
+    -Explain the A* algorithm. How does it compare to other search algorithms, and why is it usually preferred in real-time games? When does A* give poor performance?
+
+    -Name at least 3 different ways of representing a search space so that you can perform pathfinding on it. What are the strengths and weaknesses of these approaches, and when would you want to use each one?
+
+    -List as many ways as you can think of to optimize pathfinding without sacrificing the quality of the generated paths. Be sure to explain any additional costs (such as increased memory usage) of each of these optimizations.
+
+    -Your pathfinding system was written with a normal human soldier in mind, and it does exactly what's needed for normal human soldiers. Halfway through development, the designers decide to add 3 new units: a 15-foot-tall space alien that can't fit through a lot of the doorways in the game, a very wide hovercraft unit that can't go through tight corridors or small doorways, and a soldier on a motorcycle that can only turn relatively slowly (say, 15 degrees left or right per second at any speed). How do you tweak your AI system to accommodate all of them?
+
+    -You have a pathfinding system that does a great job of finding a path across the world, but it does not take dynamic obstacles (such as crates, barrels, vehicles, and other AIs) into account. The player is playing a superhero, and he uses his super-strength to drop a soda machine in the AI's path. The AI doesn't have any way to move or destroy the soda machine. Once the AI sees the soda machine blocking his path, what are some different ways he can pathfind around it while ensuring that he eventually returns to his original path and reaches his initial destination? What happens if the soda machine is on top of his destination? What if the soda machine is right in front of a doorway the AI needs to walk through as part of his initial path?
+
+    -You're working on a first-person action game set in a 3D world. The game's pathfinding system is built on a navigation mesh. Suddenly, the designers decide that they want the AIs in the game to be able to use ladders to climb up walls, jump up or down small ledges, and leap across small chasms, and they should be able to use all of thse abilities as part of their normal pathfinding. Explain how you would implement such a system and how it would relate to the existing navigation mesh system. Also describe what sort of tools you would provide to the designers (if any) to add this support.
+
+    -You're making a WWII shooter with fighting in the streets of Berlin. Your designer wants to ensure that at certain points during the game, the AI-controlled Nazi units will flank the player, with small squads of Nazis approaching from different directions and side streets and alleyways. We assume that cheating is not allowed (i.e. we may not simply teleport units where we want them to go), and we assume that telling the designers to do it with scripting isn't feasible. Describe at least 2 different ways to implement such a system.
+
+    -Your designer just played a game where he saw a squad of AIs "leapfrogging" each other -- in other words, proceeding down a corridor in such a way as to ensure that only 1 AI unit is actually moving forward at a time, with the rest providing cover (i.e. the rear unit always moves forward, presumably to the front). He was very impressed and he wants you to implement the same thing. Describe some ways to implement such a system. How do the AIs know when to move, and where to stop and provide covering fire?
+
+Scripting
+    -How does scripting fit in with AI development? Under what circumstances should AIs be controlled by scripting rather than AI? When designers use scripting to control AI agents, at what level should the scripting interact with the AI?
+
+    -Discuss a few of the different scripting systems you've worked with or seen used in games. What are the advantages and disadvantages of different ways of implementing scripting?
+
+    -What are the strengths and weaknesses of scripting in general? When should scripting not be used?
+
+    -Pick a sample game, and describe the best way to design a scripting system to allow designers a certain level of control over the AI in that game. Also describe the ideal tools for debugging the scripting system you propose.
+
+General
+    -How should an AI system interact with an animation system? What are the problems with a 1-to-1 mapping between behaviors and animations? Describe some examples of when AIs need to take explicit control over parts of a character's body beyond simply playing a full-body animation, and describe how you would implement this in each case.
+
+    -How should an AI system select animations for playback? In other words, what should the interface for the code and data look like, and how should the data be abstracted to allow the AI system to access the animations as simply as possible? Describe the advantages and disadvantages of various ways of different approaches to describing and accessing the animation data.
+
+    -What's the coolest AI system you've seen in a game? What impressed you about it, and how do you think it was implemented? What are the runtime performance implications of that kind of a system?
+
+    -What are some uses of machine learning (ML) in games? What problems does ML help you solve? What are the strengths and weakenesses of different approaches? What are the performance characteristics of different ML approaches? Which ML techniques can be executed at runtime, and which are more suited to an offline context? Give some examples of where ML has been used in games, whether or not it was successful, and why.
+
+    -You have a game in which 1000 NPCs all have to find their way around a complex game level, and each NPC has its own goals and behavioral system. Assume for the sake of this example that these are enemy soldiers and officers patrolling and guarding a base in a first-person shooter. What are some of the ways you could optimize the AI for your NPCs to improve performance?
+
+Integrated Machine Learning for Behavior Modeling in Video Games
+Ben Geisler
+In a multiplayer game, your opponents are other human players. These players make mistakes. Mistakes and miscalculations provide opportunity for other players. The challenge (and ultimately the fun) which comes from a multiplayer game is the give and take that comes from human interaction. The standard opponent in a first person shooter uses a finite-state machine and a series of hand coded rules. Drawbacks of this system include a high level of predictability of opponents and a large amount of work manually programming each rule. To mimic the multiplayer experience of human vs. human combat typically involves a high amount of tuning for game balance. Because of the difficulty of the problem, most single player games instead focus on story and other game types. A perfect artificial opponent for a first person shooter has never been modeled. Modern advances in machine learning have enabled agents to accurately learn rules from a set of examples. By sampling data from an expert player we use these machine learning algorithms to model a player in a first person shooter. With this system in place, the programmer has less work when hand coding the combat rules and the learned behaviors are often more unpredictable and life-like than any hard-wired finite state machine. This paper explores several popular machine learning algorithms and shows how these algorithms can be applied to the game. We show that a subset of AI behaviors can be learned effectively by player modeling using the machine learning technique of neural network classifiers trained with boosting and bagging. Under this system we have successfully been able to learn the combat behaviors of an expert player and apply them to an agent in a modified version of the video game Soldier of Fortune 2. However, the learning system has the potential of being extended to many other game types.
+
+Knowledge-Gathering Agents in Adventure Games
+Brian Hlubocky and Eyal Amir
+Computer text-based adventure games are virtual worlds in which humans or artificial agents act towards a specified goal through a text-based interface. In this paper we describe progress towards an agent that can interact with a game world in a human-like fashion. Precisely, we present the first accurate knowledge-gathering software agent that can track the state of the world in a textbased adventure game. This is nontrivial because such games are characterized by large, partially observable domains that include many objects, actions, and relationship between them. To test our agent, we developed a text-based adventure game world built by augmenting the LambdaMOO code base. We translated this game world into First-Order Logic, and used a logical filtering algorithm to allow the agent to track itself and the world efficiently. We expect that the development of software agents that act intelligently in such games will give rise to new types of games and will contribute to research on human-level artificial intelligence.
+
+Hierarchical Judgement Composition: Revisiting the Structural Credit Assignment Problem
+Joshua Jones and Ashok Goel
+Many agents need to learn to operate in dynamic environments characterized by occasional but significant changes. It is advantageous for such agents to have the capability to selectively retain appropriate knowledge while modifying obsolete knowledge after the environmental conditions change. Furthermore, it may be advantageous for agents to recognize revisitation of previously experienced environmental conditions, and revert to a knowledge state previously learned under those conditions. Many current function approximation techniques, while powerful in their generality, do not allow for such retention due to the fact that they do not explicitly relate domain knowledge with value estimation. We describe a technique, called hierarchical judgement composition, that does specify domain knowledge in the form of predictions about future events, and associates it with the intermediate representations used by the mechanism for generating state abstractions. Preliminary experimental results in the domain of turn-based strategy game playing show promise with respect to the desired characteristics.
+
+MDA: A Formal Approach to Game Design and Game Research
+Robin Hunicke, Marc LeBlanc, and Robert Zubek
+In this paper we present the MDA framework (standing for Mechanics, Dynamics, and Aesthetics), developed and taught as part of the Game Design and Tuning Workshop at the Game Developers Conference, San Jose 2001-2004. MDA is a formal approach to understanding games — one which attempts to bridge the gap between game design and development, game criticism, and technical game research. We believe this methodology will clarify and strengthen the iterative processes of developers, scholars and researchers alike, making it easier for all parties to decompose, study and design a broad class of game designs and game artifacts.
+
+Intelligent Interfaces for Digital Games
+Daniel Livingstone and Darryl Charles
+Computer game design and technology continues to evolve at an incredible rate and the digital game systems which players must learn to the use and interact with are often far more complex now than in games of even a few years ago. There is an increasing need for interfaces within games that perform more advanced tasks than simply acting as a means for players to make choices, enter commands, and navigate the game world. Rather, intelligent interfaces between players and game worlds will enable games to reason about the needs, desires and motivations of players and to react accordingly. In this paper we outline the requirement for more intelligent interfaces in digital games and describe the benefits of such interfaces while also discussing some of the challenges that need to be overcome to make them a reality in mainstream game production.
+
+Step One: Document the Problem
+Baylor Wetzel
+This paper argues that the primary reason that AI problems persist is process-related, not technical and argues that significant progress can be made by documenting common problems, studying examples, using traceability grids, developing task-specific behavior capture tools and adhering to a common information capture format.
+
+A Tactical and Strategic AI Interface for Real-Time Strategy Games
+Michael van Lent, Paul Carpenter, Ryan McAlinden, and Poey Guan Tan
+Real Time Strategy (RTS) games present a wide range of AI challenges at the tactical and strategic level. Unfortunately, the lack of flexible “mod” interfaces to these games has made it difficult for AI researchers to explore these challenges in the context of RTS games. We are addressing this by building two AI interfaces into Full Spectrum Command, a real time strategy training aid built for the U.S. Army. The tactical AI interface will allow AI systems, such as Soar and Simulation Based Tactics Mining, to control the tactical behavior of platoons and squads within the environment. The strategic AI interface will allow AI planners to generate and adapt higher-level battle plans which can in turn be executed by the tactical AI. This paper describes these two interfaces and our plans for identifying and addressing the research challenges involved in developing and deploying tactical and strategic AI systems.
+
+State Estimation for Game AI Using Particle Filters
+Curt Bererton
+Artificial intelligence for games is a challenging area in that it has tight processing constraints and must be fun to play against or with. Some of the latest techniques from robotics research are likely to be applicable to game AI. In particular, we propose that particle filters are well suited to the game AI problem. In this paper, we introduce particle filters, justify their use in game AI, and show the results implemented in a simple game developed using the crystal space game engine.
+
+Dynamic Path Planning and Terrain Analysis for Games
+Paul Brobst, Ramesh Saran, and Michael van Lent
+
+Most commercial games on the market today embed into their game maps a great deal of information. Almost all of this information is precomputed and/or manual entered by the game developers. These static map annotations don’t and can’t take into account the many dynamic factors that can influence path planning and terrain analysis. In some cases game designers work around these issues by, for example, limiting the game to a very few deformable terrain features. In other cases the artificial intelligence systems of the game simply have to make due with approximated static terrain annotations. This paper describes two of the primary challenges in dynamic terrain, path planning and terrain analysis, and describes some early ideas for how to address these challenges.
+
+Search-Based Drama Management
+Ari Lamstein and Michael Mateas
+
+A major obstacle to creating compelling story-based video games is shaping the player’s experience into a narrative structure without impinging on the player’s sense of agency (interactive freedom). Story-based video games (e.g. adventure games, many RPGs) tend to prescript linear or mildly branching stories, alternating periods of relatively open-ended and story-free interaction with non-interactive story events (cut-scenes) or discrete story choices. Simulation world games (e.g. Grand Theft Auto, some RPGs) present the player with many possible courses of action at every moment, at the expense of global story structure. We propose a system, a Search-Based Drama Manager (SBDM), which can help guide the player’s experience in more open-ended story worlds along narratively pleasing story arcs. SBDM rests on two assumptions: that an evaluation function can encode an author’s aesthetic for a story, and that search can be used to effectively guide a user’s experience in a story world. We present preliminary work on applying SBDM to the Interactive Fiction piece Anchorhead.
+
+Mediating the Tension between Plot and Interaction
+Brian Magerko and John E. Laird
+
+When building a story-intensive game, there is always the question of how much freedom to give the player. Give the player too little, and he may feel constrained and disconnected from the character he is controlling. Give him too much freedom, and the progression of the story may lag or stop altogether. This paper focuses on our attempt to find a balance between offering the player a high degree of interaction and providing a story-based experience where the player is a key character. Our approach is embedded in our Interactive Drama Architecture (IDA), which includes an omniscient story director agent who manages the player’s narrative experience. The director agent uses a declarative description of the plot to track the player’s progress, detect deviations from the plot, and make directions to supporting characters in the game. Our director is used within a game we have developed, called Haunt 2, which is an extension to the Unreal Tournament engine.
+
+Character Participation in Social Interaction
+Robert Zubek
+
+This paper introduces a technique for participation in certain kinds of social interactions. By modeling their temporal structure explicitly using a hierarchy of concurrent Markov processes, we can track the development of the interaction robustly, and drive it forward in a coherent fashion. The approach is computationally inexpensive, and exhibits desirable performance.
+
+Rules versus Scripts in Games Artificial Intelligence
+Nathan Combs and Jean-Louis Ardoint
+
+Most game behavior is written using scripts instead of rules. Rules are declarative representations that, given variables in the game, encode relationships and facts about the game. From these facts one can reason about truth in the game world. Scripts are imperative representations: they provide a set of instructions that are used to process game variables and compute some conclusion. Scripting is more intuitive for game designers and developers to work with. It is easier to conceptualize and write a script that says: "go right, go left, turn around twice, go straight, then fire your gun..." then it is to formulate a set of rules that could shape an entities movement to the same effect.
+
+Code Generation for AI Scripting in Computer Role-Playing Games
+Matthew McNaughton, Jonathan Schaeffer, Duane Szafron, Dominique Parker, and James Redford
+
+Scripting custom content for computer role-playing games requires the designer to tell a story by writing small fragments of computer code distributed among the characters, props, and locations of the game world. The main challenge of these games is to create believable motivations and behaviors for the dozens or even hundreds of characters and rooms with which the player may interact. We present the ScriptEase model of game scripting. This model is pattern-template based, allowing designers to quickly build complex game worlds without doing explicit programming. This is demonstrated by generating code for BioWare’s game Neverwinter Nights.
+
+The Suffering: A Game AI Case Study
+Greg Alt
+
+This paper overviews some of the main components of the AI system for The Suffering, a single-player 1st/3rd-person action/horror game by Surreal Software for the PlayStation 2 (PS2) and XBox consoles (2004). A simpler version was used in the PC and PlayStation 2 versions of Lord of the Rings: The Fellowship of the Ring (2002). The behavior hierarchy, pathfinding, and steering components are described. The AI system was designed to satisfy goals based on lessons learned from previous projects and work within the constraints of developing a commercial title for videogame consoles. The main goals were to have: a modular behavior system able to support a large variety of behaviors, memory-efficient and robust saved games, many distinct NPC types with different styles of movement and combat, fast and robust pathfinding, robust movement and collision, and modular steering behaviors. The goals were largely met, though some issues became apparent in the course of development, primarily difficulties for designers with setting up movement graphs and NPC logic.
+
+https://web.archive.org/web/20090131204332/http://www.aaai.org/Library/Symposia/Spring/ss02-01.php
+https://web.archive.org/web/20090131204327/http://www.aaai.org/Library/Symposia/Spring/ss01-02.php
+https://web.archive.org/web/20090131204322/http://www.aaai.org/Library/Symposia/Spring/ss00-02.php

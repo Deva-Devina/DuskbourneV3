@@ -1,0 +1,31 @@
+
+grouping/factions, spatial awareness, AI learning/memory, multi-step planning, jobs and social roles, inventory and crafting, dialogue trees, and networking
+defining social roles and job classes for their simulation, categorized by function (e.g., Nobility, Military, Domestic Servants, Craftsmen). The simulation includes historical and fantasy-inspired roles and requires additions for education and other overlooked domains. User wants the role and job list reorganized by domain in a clean, non-redundant structure, and expanded with teacher types (by subject) for both noble and peasant education.
+Has named the six clans associated with the schisms as follows:
+
+Wants to create a procedurally generated pixel art character system in Python that supports 2D skeleton rigging and character variation based on DNA attributes.
+Wants the procedural sprite generator to include:
+- Symmetry tightening and silhouette smoothing
+- More defined forms (e.g., circular/square/beastly head shapes, torsos with shoulders)
+- Connected limbs with logical socket positions
+- Polished silhouettes instead of random blobs
+- Cohesive palettes and hue shifting
+- An outline pass for visual clarity.
+- Directional variation in generated part shapes (e.g., narrower torsos for side views)
+- Procedural flipping of pivot metadata to mirror sides
+- Pose definitions that rotate/lift limbs
+- Adjustments for side views including head shifting, skewing/scaling limbs for perspective, and shadows for pseudo-depth.
+- Mouth: lip thickness (top/bottom), width
+- Nose: nostril size, tilt (up/down), dorsum protrusion
+- Eyes: size, iris color, angle, lid coverage
+These traits should be procedurally generated with visual diversity.
+
+Requires that no class shares the same name as its module, and that class names must be unique unless they refer to the same concept across modules.
+
+Is developing a modular simulation framework with interlinked components named: Cortex (ECS core), Crux (world generation), Flux (environmental simulation), Helix (life simulation), and Matrix (social and technological networks). Each module is developed as a set of detailed Python classes with integration across the ecosystem.
+Has redefined their simulation framework's core structure: The primary agent is called a **Thing**. Each **Thing** contains: - **Attributes** (key-value traits) - **States** (conditionals triggered by Attributes) - A **Mind** (logic and decision-making system) - A **Reaction Queue** (event queue) - Events pass through a global dispatcher called **Pulse**, which routes them based on **Awareness**. - **Reactions** are listeners that invoke the **Mind**. - **Mind** includes **Decisions**, **Commands**, and **Tasks**. - **Evaluations** determine outcome quality and may influence future behavior via **Reinforcements**. - The simulation is tick-based; each **Thing** processes one Event per tick. - The **World** is also a **Thing**, emitting global Events like weather. User requests that all class names across Cortex and sibling modules follow this naming convention. User wants a hybrid class naming scheme for their simulation modules: foundational structure will have thematic cohesion, while each module (Cortex, Crux, Flux, Helix, Matrix) will retain domain-based specificity in naming.
+Has defined the architecture where each module (e.g., Helix, Flux, etc.) contains its own domain-specific components. The core module, Silex, defines the abstract base structures for components and the global Pulse dispatcher. All inter-module communication is routed through Pulse.
+
+Prefers precisely structured prompts for AI-assisted code generation.
+
+What will it take to get non-player characters talking in computer games? It’s not just parsing any more! Here’s a preview of the next wave of authorable, knowledge-based conversational agents, and what it'll take to get there. At the Amber Consortium we see conversation as the next wave in the confluence of AI and game development. This is not to say that AI will cease contributing advances in the tools for fabricating ever more life-like bodies, behaviors, and movements. But games themselves (and gamers, too) are evolving beyond their early fixation with non-stop action and eye-catching 3D graphics, in the direction of greater depth and involvement. 'And as game developers grapple with the challenge "to give people the widest possible means of exploring that you can get" (as Roberta Williams puts it [1997]), they are increasingly turning to modes of interaction beyond the (virtually) physical -- to "a dimension, not of sight or sound, but of mind..." That’s because endowing non-player characters (NPCs) with more, well, character -- in the sense of possessing and expressing memories, beliefs, and opinions -- turns out to be one of the most cost-effective ways to meet players’ demands for a more immersive experience. Scott Watson of Walt Disney Imagineering reports [Watson, 1996] that one of the star attractions (unexpectedly so) of the Aladdin’s Magic Carpet ride was a conversation between two NPC rug merchants haggling in the street. Surrounded by millions of polygons worth of expensive, labor-intensive eye-candy far as the eye could see, patrons still stopped to listen to this (canned) dialogue. Imagine what it would be like if the users were able to take part in the conversation as well. Their involvement in the characters’ "inner space" would not only make possible a new kind of gaming experience, it might even reach the point where game developers could ease up on the 3D animation--at least for the duration of the dialogue

@@ -1,0 +1,140 @@
+# Report
+
+## Introduction
+- This document outlines the intricate systems, mechanics, and design philosophy behind *Duskbourne Divine*, a 2D top-down life survival simulation RPG. It combines procedural generation, agent-based AI, and a deeply interconnected crafting system to create a complex and immersive world.
+- The purpose of this report is to provide a detailed analysis of the foundational elements that drive the simulation, including world generation, biomes, agent behaviors, crafting systems, resource management, and environmental dynamics.
+
+## Section 1: World Generation and Biomes
+### Tectonic Plate Simulation
+- **Foundation**: The world begins with tectonic plate generation, simulating geological interactions such as collisions, spreading zones, subduction, and rifting.
+- **Elevation Calculation**: These interactions define elevation maps, leading to the creation of mountain ranges, valleys, basins, and continental shapes. The system achieves a realistic land-to-ocean ratio (~29% land, 71% ocean).
+- **Continental Formation**: At least two continents are generated, using clustering and smoothing algorithms to ensure realistic shapes.
+
+### Environmental Dynamics
+- **Climate Drivers**:
+  - Latitude-based solar insolation, elevation lapse rates, slope and aspect for microclimates, and moisture from rainfall models drive biome placement.
+  - Polar ice cap distribution, wind currents, temperature gradients, river pathing, lake formation, and overall water flow provide a dynamic environmental baseline.
+- **Biomes**:
+  - Biomes are procedurally placed based on combinations of temperature, latitude, moisture, and elevation. Examples include:
+    - **Boreal Forests**: -10 to 15°C, latitudes 50–70°, moisture 0.40–0.60, elevation 200–1500m.
+    - **Rainforests**: 24 to 30°C, latitudes 0–15°, moisture 0.80–1.00, elevation 0–1000m.
+    - **Tundras**: -30 to 5°C, latitudes 60–80°, moisture 0.20–0.50, elevation 0–1000m.
+  - Each biome contains unique resources, flora, and fauna tailored to its environmental parameters.
+- **Biome Groups**:
+  - Biomes are organized into larger groups for macro-simulation:
+    - **Forests**: Boreal, Deciduous, Rainforest.
+    - **Grasslands**: Steppe, Savanna.
+    - **Deserts**: Polar, Semi-Arid, Sand.
+    - **Wetlands**: Swamp.
+    - **Highlands**: Tundra, Heath.
+    - **Rocklands**: Chaparral.
+    - **Coastal**: Ocean, Coastal.
+
+### Resource Distribution
+- **Flora and Fauna**:
+  - Creature types in the game include: Mammals, Reptiles, and Insects. All creatures are of similar size. All creatures have DNA that determines their sprite makeup and initial attributes and behaviors.
+  - Trees provide wood, fuel, resin, and construction materials.
+  - Bushes yield berries, herbs, and shelter materials.
+  - Flowers serve as ingredients for alchemy, rituals, and dyes.
+  - Minerals and ores are distributed based on geological appropriateness, such as iron near orogenic belts and crystalline structures in igneous formations.
+- **Water Systems**:
+  - Rivers, lakes, and springs are procedurally generated to ensure realistic water flow.
+  - Coastal areas feature dunes, cliffs, beaches, estuaries, and tidal patterns shaped by wind.
+
+## Section 2: Agents and Genetics
+### Agent Design
+- **Physical Traits**:
+  - Agents are human-animal hybrids with DNA strands that determine physical stats and modular appearances, including body type, facial features, tail and ear types, hairstyle, skin tone, and layered clothing.
+  - Modular sprites are animated using PyBox2D skeletal rigs for realistic motion.
+- **Perception**:
+  - Agents have dynamic hearing ranges and lines of sight influenced by their perception stat, obstacles, lighting, weather, and movement, grounding their perception within the environment.
+
+### Needs and Emotions
+- **Physical Needs**:
+  - Hunger, thirst, energy, hygiene, bladder, health, pain, temperature, and mana.
+- **Emotional Needs**:
+  - Morale, motivation, stress, sanity, enjoyment, focus, and social fulfillment.
+- **Urgency Curves**:
+  - Each need has a decay curve, priority weight, and consequences for neglect, ensuring layered survival mechanics.
+- **Mood States**:
+  - Agents experience mood states such as calm, inspired, anxious, or agitated, shaped by memories, social ties, and environmental stimuli.
+
+### Relationships and Reproduction
+- **Social Dynamics**:
+  - Agents form relationships such as friendship, rivalry, mentorship, and romance, influenced by compatibility and shared experiences.
+  - Offspring inherit DNA and are raised within the group, learning skills and behaviors through active instruction and observation.
+- **Life Stages**:
+  - Personality traits evolve across ten life stages: temperament (baby), interaction (toddler), emotion (child), cognition (tween), socialization (teen), identity (young adult), purpose (adult), morals (middle age), perspective (elder), and legacy (old age).
+
+### Skills and Stats
+- **Core Stats**:
+  - Examples include stamina, strength, dexterity, perception, willpower, charisma, resilience, and vitality.
+  - Derived stats such as health and mana are calculated based on core stats.
+- **Skill Development**:
+  - Skills like farming, combat, crafting, healing, and negotiation improve through practice, teaching, and observation.
+  - Failed attempts also yield experience, fostering growth through trial and error.
+
+## Section 3: Crafting and Resource Systems
+### Resource Categories
+- **26 Categories**:
+  - Examples include edible, drinkable, medicinal, textile, fuel, tool, weapon, armor, ritual, decorative, mechanical, alchemical, enchanted, and writing resources.
+- **Attributes**:
+  - Resources are defined by biome presence, rarity, seasonal availability, extraction methods, decay rates, spoilage effects, crafting uses, and trade value.
+
+### Crafting Mechanics
+- **Recipe System**:
+  - Recipes support substitutions and experimentation, encouraging creativity in crafting.
+  - Items crafted include food, tools, weapons, clothing, furniture, buildings, and magical items.
+- **Cross-Family Synergies**:
+  - Crafting paths range from primitive (sticks and stones) to refined (planks and metal) to advanced (magical and mechanized devices).
+  - Examples include:
+    - Stick + Resin → Crude Torch.
+    - Metal Frame + Oil → Lantern.
+    - Clay + Charcoal → Alchemical Vessel.
+
+### Containers and Storage
+- **Types**:
+  - Bark baskets (light and water-sensitive), clay pots (medium capacity, fragile), resin flasks (moderate durability, heat-sensitive), stone chests (high durability), crystal caskets (fragile but magical), and ice boxes (high durability in cold climates).
+
+## Section 4: Environmental and Weather Simulation
+### Dynamic Weather Systems
+- **Real-Time Changes**:
+  - Fog, drizzle, heavy rain, thunderstorms, snow, blizzards, heatwaves, droughts, and frost dynamically impact agents and the environment.
+- **Agent Interaction**:
+  - Weather affects visibility, temperature, hydration, and health, with risks such as hypothermia and dehydration.
+- **Plant Ecosystems**:
+  - Plants grow through stages, spread seeds, decay into compost, and build symbiotic relationships.
+
+### Natural Disasters
+- **Disruptive Events**:
+  - Floods, wildfires, plagues, infestations, and invasive species occasionally disrupt the world, adding layers of challenge and unpredictability.
+
+## Section 5: Simulation Logic and AI Framework
+### AI Systems
+- **GoalManager**:
+  - Drives agent intentions and decision-making based on needs, emotions, and environmental stimuli.
+- **EmotionState**:
+  - Modifies agent reactions dynamically, ensuring adaptive behavior.
+- **Tick-Based Clock**:
+  - Tracks day/night cycles, seasons, and celestial events like solstices, eclipses, and moon phases.
+
+### Emergent Gameplay
+- **Adaptive Behavior**:
+  - Agents survive through cooperation, knowledge sharing, and environmental interaction rather than scripted actions.
+
+## Section 6: Visuals and UI
+### Agent Sprites
+- **Layered Representation**:
+  - Sprites change based on aging, injuries, emotions, and equipped gear, creating a visually dynamic experience.
+
+### World Map
+- **Interactive Features**:
+  - Displays biome coloration, elevation, weather patterns, migration routes, and events.
+
+### UI Elements
+- **Tools**:
+  - Radial menus, moodlets, need meters, and debug overlays provide seamless interaction with the simulation.
+
+## Conclusion
+- *Duskbourne Divine* is a masterful simulation that combines procedural generation, adaptive AI, and intricate crafting systems to create a living, breathing world. Its layered mechanics ensure every decision and interaction contributes to a cohesive and immersive experience.
+- By blending rigorous curiosity with methodical design, this game offers players a dynamic journey through survival, creation, and ascension, reflecting the beauty and complexity of life itself.

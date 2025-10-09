@@ -1,0 +1,76 @@
+Skills:
+Foraging
+Hunting
+Fishing
+Construction
+Farming
+Melee Combat
+Archery
+Defense
+Tactics
+Woodworking
+Stoneworking
+Textile Crafting
+Leatherworking
+Painting
+Music
+Bartering
+Leadership
+Persuasion
+Herbalism
+First Aid
+Surgery
+Midwifery
+Spiritual Healing
+Meditation
+Philosophy
+Spiritual Leadership
+Cartography
+Swimming
+Climbing
+Cleaning
+Child-rearing
+Clothing Maintenance
+Battle Magic
+Enchanting
+Negotiation
+Appraisal
+Marketing
+Trade Knowledge
+Earthwork
+Taming
+Mining
+Logging
+Glasswork
+Tailoring
+Crafting
+Brewing
+Baking
+Cooking
+Marksmanship
+Strategy
+Spellcraft
+Trading
+Healing
+Alchemy
+Divination
+Performance
+Writing
+Runesmithing
+Tracking
+Navigation
+Vigilance
+Charisma
+Curation
+Skill Groups:
+Survival Skills
+Combat Skills
+Crafting Skills
+Artisan Skills
+Social Skills
+Healing Skills
+Spiritual Skills
+Exploration Skills
+Domestic Skills
+Magical Skills
+Merchant Skills

@@ -1,0 +1,1021 @@
+flowchart TD
+  Start[Professions]
+
+  %% ===== SURVIVALIST DOMAIN =====
+  subgraph Survivalist[" SURVIVALIST "]
+    direction TB
+    SurvStart[Wilding]
+
+    %% Hunting Branch
+    SurvStart --> Tracker
+    Tracker --> Trapper
+    Trapper --> Huntsman
+    Huntsman --> Falconer
+    Falconer --> Warrener
+    Warrener --> Gamekeeper
+
+    %% Forestry Branch
+    SurvStart --> Woodcutter
+    Woodcutter --> Faggoter
+    Faggoter --> Collier
+    Collier --> Lumberjack
+    Lumberjack --> Forester
+    Forester --> Woodward
+    Woodward --> Verderer
+    Verderer --> Parker
+
+    %% Fishing Branch
+    SurvStart --> Angler
+    Angler --> Netter
+    Netter --> Fisherman
+    Fisherman --> Trawler
+    Trawler --> Whaler
+  end
+
+  %% ===== COMBAT DOMAIN =====
+  subgraph Combat[" COMBAT "]
+    direction TB
+    CombatStart[Recruit]
+
+    %% Infantry Branch
+    CombatStart --> Footsoldier
+    Footsoldier --> Pikeman
+    Pikeman --> Halberdier
+    Halberdier --> ManAtArms
+    ManAtArms --> Swordsman
+    Swordsman --> Knight
+    Knight --> Champion
+    Champion --> Marshal
+
+    %% Cavalry Branch
+    CombatStart --> Rider
+    Rider --> Lancer
+    Lancer --> Cavalry
+    Cavalry --> Cavalier
+    Cavalier --> Knight
+
+    %% Ranged Branch
+    CombatStart --> Bowman
+    Bowman --> Archer
+    Archer --> Crossbowman
+    Crossbowman --> Longbowman
+    Longbowman --> Marksman
+    Marksman --> Captain
+
+    %% Siege Branch
+    CombatStart --> Sapper
+    Sapper --> Miner
+    Miner --> Bombardier
+    Bombardier --> Siegewright
+    Siegewright --> Artillerist
+
+    %% Command Branch
+    Footsoldier --> Sergeant
+    Sergeant --> Lieutenant
+    Lieutenant --> Captain
+    Captain --> Marshal
+
+    %% Naval Branch
+    CombatStart --> Seaman
+    Seaman --> Sailor
+    Sailor --> Bosun
+    Bosun --> Quartermaster
+    Quartermaster --> Commodore
+    Commodore --> Admiral
+
+    %% Assassin Branch
+    CombatStart --> Infiltrator
+    Infiltrator --> Spy
+    Spy --> Poisoner
+    Poisoner --> Cutthroat
+    Cutthroat --> Assassin
+  end
+
+  %% ===== ENFORCER DOMAIN =====
+  subgraph Enforcer[" ENFORCER "]
+    direction TB
+    EnfStart[Wardkin]
+
+    %% Guard Branch
+    EnfStart --> Watchman
+    Watchman --> Sentry
+    Sentry --> Guard
+    Guard --> Shieldbearer
+    Shieldbearer --> Constable
+    Constable --> Bailiff
+    Bailiff --> Sheriff
+
+    %% Judicial Branch
+    EnfStart --> Beadle
+    Beadle --> Catchpole
+    Catchpole --> Reeve
+    Reeve --> Hayward
+    Hayward --> Magistrate
+    Magistrate --> Justice
+    Justice --> Judge
+
+    %% Prison Branch
+    Constable --> Turnkey
+    Turnkey --> Gaoler
+    Gaoler --> Torturer
+    Torturer --> Headsman
+  end
+
+  %% ===== CRIMINAL DOMAIN =====
+  subgraph Criminal[" CRIMINAL "]
+    direction TB
+    CrimStart[Rogue]
+
+    %% Thief Branch
+    CrimStart --> Cutpurse
+    Cutpurse --> Pickpocket
+    Pickpocket --> Burglar
+    Burglar --> Footpad
+    Footpad --> Brigand
+    Brigand --> Outlaw
+
+    %% Highway Branch
+    CrimStart --> Vagabond
+    Vagabond --> Highwayman
+    Highwayman --> Bandit
+    Bandit --> Outlaw
+
+    %% Assassin Branch
+    CrimStart --> Knifeman
+    Knifeman --> Cutthroat
+    Cutthroat --> Poisoner
+    Poisoner --> Infiltrator
+    Infiltrator --> Spy
+    Spy --> Assassin
+    Assassin --> Spymaster
+
+    %% Underworld Branch
+    CrimStart --> Fence
+    Fence --> Smuggler
+    Smuggler --> Contrabander
+    Contrabander --> Blackmarketeer
+    Blackmarketeer --> Underlord
+
+    %% Deception Branch
+    CrimStart --> Cozener
+    Cozener --> Mountebank
+    Mountebank --> Counterfeiter
+    Counterfeiter --> Forger
+    Forger --> Kingpin
+
+    %% Poaching Branch
+    CrimStart --> Poacher
+    Poacher --> Trapper
+    Trapper --> Outlaw
+  end
+
+  %% ===== HOSPITALITY DOMAIN =====
+  subgraph Hospitality[" HOSPITALITY "]
+    direction TB
+    HospStart[Hearthling]
+
+    %% Service Branch
+    HospStart --> Page
+    Page --> Footman
+    Footman --> Valet
+    Valet --> Butler
+    Butler --> Steward
+    Steward --> Chamberlain
+    Chamberlain --> Seneschal
+
+    %% Kitchen Branch
+    HospStart --> Scullion
+    Scullion --> Potboy
+    Potboy --> Cook
+    Cook --> Roaster
+    Roaster --> Pastrycook
+    Pastrycook --> Baker
+    Baker --> Headchef
+
+    %% Beverage Branch
+    HospStart --> Cupbearer
+    Cupbearer --> Tapster
+    Tapster --> Alewife
+    Alewife --> Brewer
+    Brewer --> Vintner
+    Vintner --> Sommelier
+
+    %% Inn Branch
+    HospStart --> Ostler
+    Ostler --> Groom
+    Groom --> Stablehand
+    Stablehand --> Taverner
+    Taverner --> Innkeeper
+    Innkeeper --> Hosteler
+
+    %% Household Branch
+    Page --> Chambermaid
+    Chambermaid --> Laundress
+    Laundress --> Housekeeper
+
+    %% Table Service Branch
+    Cupbearer --> Ewerer
+    Ewerer --> Carver
+    Carver --> Sewer
+    Sewer --> Pantler
+  end
+
+  %% ===== EXPLORER DOMAIN =====
+  subgraph Explorer[" EXPLORER "]
+    direction TB
+    ExpStart[Wayfarer]
+
+    %% Land Exploration Branch
+    ExpStart --> Scout
+    Scout --> Outrider
+    Outrider --> Pathfinder
+    Pathfinder --> Surveyor
+    Surveyor --> Cartographer
+    Cartographer --> Navigator
+    Navigator --> Explorer
+
+    %% Maritime Branch
+    ExpStart --> Cabinboy
+    Cabinboy --> Deckhand
+    Deckhand --> Sailor
+    Sailor --> Mariner
+    Mariner --> Pilot
+    Pilot --> Boatswain
+    Boatswain --> Coxswain
+    Coxswain --> Quartermaster
+    Quartermaster --> Purser
+    Purser --> Captain
+    Captain --> Commodore
+    Commodore --> Admiral
+
+    %% Mining Branch
+    ExpStart --> Delver
+    Delver --> Digger
+    Digger --> Miner
+    Miner --> Sapper
+    Sapper --> Quarryman
+    Quarryman --> Prospector
+    Prospector --> Smelter
+  end
+
+  %% ===== MAGE DOMAIN =====
+  subgraph Mage[" MAGE "]
+    direction TB
+    MageStart[Arcaneling]
+
+    %% Arcane Branch
+    MageStart --> Apprentice
+    Apprentice --> Adept
+    Adept --> Magus
+    Magus --> Spellweaver
+    Spellweaver --> Runemaster
+    Runemaster --> Sorcerer
+    Sorcerer --> Archmage
+
+    %% Alchemy Branch
+    MageStart --> Mixologist
+    Mixologist --> Alchemist
+    Alchemist --> Potioner
+    Potioner --> Enchanter
+    Enchanter --> Artificer
+    Artificer --> Transmuter
+
+    %% Divination Branch
+    MageStart --> Stargazer
+    Stargazer --> Astronomer
+    Astronomer --> Astrologer
+    Astrologer --> Augur
+    Augur --> Diviner
+    Diviner --> Oracle
+
+    %% Combat Branch
+    MageStart --> Battlemage
+    Battlemage --> Spellblade
+    Spellblade --> Hexer
+    Hexer --> Warlock
+    Warlock --> Warmage
+    Warmage --> Archmage
+  end
+
+  %% ===== ARTISAN DOMAIN =====
+  subgraph Artisan[" ARTISAN "]
+    direction TB
+    ArtStart[Craftling]
+
+    %% Blacksmith Branch
+    ArtStart --> Forgehand
+    Forgehand --> Nailsmith
+    Nailsmith --> Blacksmith
+    Blacksmith --> Farrier
+    Farrier --> Locksmith
+    Locksmith --> Toolmaker
+    Toolmaker --> Bladesmith
+    Bladesmith --> Weaponsmith
+    Weaponsmith --> Armorer
+
+    %% Precious Metal Branch
+    ArtStart --> Wiremaker
+    Wiremaker --> Silversmith
+    Silversmith --> Goldsmith
+    Goldsmith --> Jeweler
+    Jeweler --> Gemcutter
+    Gemcutter --> Engraver
+    Engraver --> Gilder
+
+    %% Specialized Metal Branch
+    Forgehand --> Pewterer
+    Pewterer --> Brazier
+    Brazier --> Tinker
+    Tinker --> Chainmaker
+    Chainmaker --> Bellfounder
+    Bellfounder --> Founder
+
+    %% Wood Branch
+    ArtStart --> Woodwright
+    Woodwright --> Carpenter
+    Carpenter --> Joiner
+    Joiner --> Cabinetmaker
+    Cabinetmaker --> Turner
+    Turner --> Carver
+    Carver --> Masterwright
+
+    %% Bowyer Branch
+    Woodwright --> Bowyer
+    Bowyer --> Fletcher
+    Fletcher --> Arrowsmith
+
+    %% Stone Branch
+    ArtStart --> Brickmaker
+    Brickmaker --> Bricklayer
+    Bricklayer --> Mason
+    Mason --> Stonemason
+    Stonemason --> Paviour
+    Paviour --> Quarryman
+
+    %% Pottery Branch
+    ArtStart --> Potter
+    Potter --> Earthenware
+    Earthenware --> Ceramicist
+
+    %% Glass Branch
+    ArtStart --> Glazier
+    Glazier --> Glassblower
+    Glassblower --> Stainer
+
+    %% Miscellaneous Branch
+    ArtStart --> Basketmaker
+    ArtStart --> Brushmaker
+    ArtStart --> Combmaker
+    ArtStart --> Buttonmaker
+    ArtStart --> Pinmaker
+    ArtStart --> Needlemaker
+    ArtStart --> Spooner
+    ArtStart --> Horner
+  end
+
+  %% ===== SCHOLAR DOMAIN =====
+  subgraph Scholar[" SCHOLAR "]
+    direction TB
+    SchStart[Inkling]
+
+    %% Academic Branch
+    SchStart --> Usher
+    Usher --> Pedagogue
+    Pedagogue --> Tutor
+    Tutor --> Schoolmaster
+    Schoolmaster --> Bachelor
+    Bachelor --> Master
+    Master --> Doctor
+    Doctor --> Fellow
+    Fellow --> Lecturer
+    Lecturer --> Professor
+
+    %% Scribal Branch
+    SchStart --> Copyist
+    Copyist --> Scribe
+    Scribe --> Scrivener
+    Scrivener --> Clerk
+    Clerk --> Notary
+    Notary --> Secretary
+
+    %% Archive Branch
+    SchStart --> Keeper
+    Keeper --> Archivist
+    Archivist --> Librarian
+    Librarian --> Chronicler
+    Chronicler --> Historiographer
+
+    %% Illumination Branch
+    Copyist --> Illuminator
+    Illuminator --> Calligrapher
+    Calligrapher --> Limner
+
+    %% Philosophy Branch
+    SchStart --> Thinker
+    Thinker --> Philosopher
+    Philosopher --> Theologian
+    Theologian --> Rhetorician
+    Rhetorician --> Sage
+
+    %% Science Branch
+    Thinker --> Naturalist
+    Naturalist --> Mathematician
+    Mathematician --> Alchemist
+    Alchemist --> Scientist
+  end
+
+  %% ===== SPIRITUAL DOMAIN =====
+  subgraph Spiritual[" SPIRITUAL "]
+    direction TB
+    SpirStart[Neophyte]
+
+    %% Clergy Branch
+    SpirStart --> Acolyte
+    Acolyte --> Deacon
+    Deacon --> Curate
+    Curate --> Priest
+    Priest --> Parson
+    Parson --> Vicar
+    Vicar --> Rector
+    Rector --> Canon
+    Canon --> Bishop
+    Bishop --> Archbishop
+    Archbishop --> Cardinal
+    Cardinal --> Pope
+
+    %% Monastic Branch
+    SpirStart --> Novice
+    Novice --> Monk
+    Monk --> Friar
+    Friar --> Prior
+    Prior --> Abbot
+
+    %% Nun Branch
+    Novice --> Nun
+    Nun --> Prioress
+    Prioress --> Abbess
+
+    %% Church Service Branch
+    Acolyte --> Chorister
+    Chorister --> Cantor
+    Cantor --> Bellringer
+    Bellringer --> Sexton
+    Sexton --> Sacristan
+
+    %% Monastic Service Branch
+    Monk --> Cellarer
+    Cellarer --> Almoner
+    Almoner --> Infirmarer
+    Infirmarer --> Hospitaller
+
+    %% Hermit Branch
+    Novice --> Anchorite
+    Anchorite --> Hermit
+    Hermit --> Pilgrim
+
+    %% Preaching Branch
+    Priest --> Preacher
+    Preacher --> Pardoner
+    Pardoner --> Summoner
+
+    %% Nature Branch
+    SpirStart --> Herbalist
+    Herbalist --> Botanist
+    Botanist --> Naturalist
+    Naturalist --> Druid
+
+    %% Prophecy Branch
+    Acolyte --> Mystic
+    Mystic --> Seer
+    Seer --> Prophet
+    Prophet --> Oracle
+  end
+
+  %% ===== ENTERTAINER DOMAIN =====
+  subgraph Entertainer[" ENTERTAINER "]
+    direction TB
+    EntStart[Performer]
+
+    %% Music Branch
+    EntStart --> Drummer
+    Drummer --> Piper
+    Piper --> Fiddler
+    Fiddler --> Trumpeter
+    Trumpeter --> Harper
+    Harper --> Lutanist
+    Lutanist --> Minstrel
+    Minstrel --> Bard
+    Bard --> Troubadour
+    Troubadour --> Jongleur
+    Jongleur --> Virtuoso
+
+    %% Physical Branch
+    EntStart --> Tumbler
+    Tumbler --> Juggler
+    Juggler --> Acrobat
+    Acrobat --> Contortionist
+    Contortionist --> Jester
+    Jester --> Fool
+
+    %% Theater Branch
+    EntStart --> Player
+    Player --> Actor
+    Actor --> Masquer
+    Masquer --> Playwright
+
+    %% Dance Branch
+    EntStart --> Dancer
+    Dancer --> Choreographer
+
+    %% Storytelling Branch
+    Minstrel --> Storyteller
+    Storyteller --> Raconteur
+
+    %% Animal Entertainment Branch
+    EntStart --> Bearward
+    Bearward --> Dogkeeper
+    Dogkeeper --> Cockmaster
+
+    %% Gambling Branch
+    EntStart --> Dicer
+    Dicer --> Cardsharp
+  end
+
+  %% ===== CRAFTSMAN DOMAIN =====
+  subgraph Craftsman[" CRAFTSMAN "]
+    direction TB
+    CraftStart[Apprentling]
+
+    %% Vehicle Branch
+    CraftStart --> Cartwright
+    Cartwright --> Wainwright
+    Wainwright --> Wheelwright
+    Wheelwright --> Charioteer
+    Charioteer --> Siegewright
+
+    %% Ship Branch
+    CraftStart --> Caulker
+    Caulker --> Rigger
+    Rigger --> Shipwright
+    Shipwright --> Sailmaker
+    Sailmaker --> Ropemaker
+
+    %% Barrel Branch
+    CraftStart --> Cooper
+    Cooper --> Hooper
+
+    %% Furniture Branch
+    CraftStart --> Joiner
+    Joiner --> Cabinetmaker
+    Cabinetmaker --> Furnisher
+    Furnisher --> Ebenist
+
+    %% Roofing Branch
+    CraftStart --> Thatcher
+    Thatcher --> Tiler
+    Tiler --> Roofer
+    Roofer --> Slater
+
+    %% Sculpture Branch
+    CraftStart --> Sculptor
+    Sculptor --> Stonecarver
+    Stonecarver --> Ivorcarver
+    Ivorcarver --> Statuary
+    Statuary --> Monumentor
+
+    %% Coffin Branch
+    CraftStart --> Coffinwright
+  end
+
+  %% ===== WEAVER DOMAIN =====
+  subgraph Weaver[" WEAVER "]
+    direction TB
+    WeavStart[Threadling]
+
+    %% Textile Production Branch
+    WeavStart --> Carder
+    Carder --> Comber
+    Comber --> Spinner
+    Spinner --> Weaver
+    Weaver --> Fuller
+    Fuller --> Bleacher
+    Bleacher --> Dyer
+
+    %% Garment Branch
+    WeavStart --> Seamstress
+    Seamstress --> Tailor
+    Tailor --> Embroiderer
+    Embroiderer --> Lacemaker
+    Lacemaker --> Quilter
+
+    %% Accessories Branch
+    Seamstress --> Hosier
+    Hosier --> Glover
+    Glover --> Hatter
+    Hatter --> Milliner
+
+    %% Footwear Branch
+    WeavStart --> Cobbler
+    Cobbler --> Cordwainer
+
+    %% Specialty Textiles Branch
+    Weaver --> Rugmaker
+    Rugmaker --> Tapestrier
+    Tapestrier --> Vesturer
+
+    %% Rope Branch
+    Spinner --> Ropemaker
+    Ropemaker --> Netmaker
+    Netmaker --> Tentmaker
+
+    %% Felt Branch
+    Carder --> Felter
+  end
+
+  %% ===== STATESMAN DOMAIN =====
+  subgraph Statesman[" STATESMAN "]
+    direction TB
+    StateStart[Courtling]
+
+    %% Noble Branch
+    StateStart --> Squire
+    Squire --> Esquire
+    Esquire --> Gentleman
+    Gentleman --> Knight
+    Knight --> Baronet
+    Baronet --> Baron
+    Baron --> Viscount
+    Viscount --> Earl
+    Earl --> Marquess
+    Marquess --> Duke
+    Duke --> Prince
+    Prince --> King
+
+    %% Governance Branch
+    StateStart --> Reeve
+    Reeve --> Bailiff
+    Bailiff --> Steward
+    Steward --> Exchequer
+    Exchequer --> Treasurer
+    Treasurer --> Chancellor
+    Chancellor --> Regent
+
+    %% Diplomatic Branch
+    StateStart --> Pursuivant
+    Pursuivant --> Herald
+    Herald --> Messenger
+    Messenger --> Emissary
+    Emissary --> Envoy
+    Envoy --> Ambassador
+    Ambassador --> Diplomat
+
+    %% Legal Branch
+    StateStart --> Solicitor
+    Solicitor --> Attorney
+    Attorney --> Proctor
+    Proctor --> Advocate
+    Advocate --> Barrister
+    Barrister --> Coroner
+    Coroner --> Escheator
+
+    %% Courtier Branch
+    Squire --> Page
+    Page --> Courtier
+    Courtier --> Chamberlain
+    Chamberlain --> Seneschal
+
+    %% Tax Branch
+    Reeve --> Affeeror
+    Affeeror --> Weighmaster
+    Weighmaster --> Exciseman
+    Exciseman --> Customs
+    Customs --> Taxcollector
+  end
+
+  %% ===== MERCHANT DOMAIN =====
+  subgraph Merchant[" MERCHANT "]
+    direction TB
+    MerchStart[Barterkin]
+
+    %% General Trade Branch
+    MerchStart --> Hawker
+    Hawker --> Peddler
+    Peddler --> Chapman
+    Chapman --> Huckster
+    Huckster --> Monger
+    Monger --> Merchant
+    Merchant --> Trader
+    Trader --> Magnate
+
+    %% Fabric Merchant Branch
+    Merchant --> Mercer
+    Mercer --> Draper
+    Draper --> Silkmerchant
+
+    %% Food Merchant Branch
+    MerchStart --> Costermonger
+    Costermonger --> Eggmonger
+    Eggmonger --> Cheesemonger
+    Cheesemonger --> Fishmonger
+    Fishmonger --> Butcher
+    Butcher --> Poulter
+
+    %% Dry Goods Branch
+    Merchant --> Grocer
+    Grocer --> Spicer
+    Spicer --> Salter
+    Salter --> Oilman
+
+    %% Material Merchant Branch
+    Merchant --> Ironmonger
+    Ironmonger --> Woolmonger
+    Woolmonger --> Cornmonger
+
+    %% Luxury Branch
+    Merchant --> Perfumer
+    Perfumer --> Gemmerchant
+    Gemmerchant --> Artdealer
+
+    %% Supply Merchant Branch
+    Merchant --> Chandler
+    Chandler --> Shipchandler
+
+    %% Maritime Trade Branch
+    Merchant --> Wharfinger
+    Wharfinger --> Factor
+    Factor --> Stapler
+
+    %% Courier Branch
+    MerchStart --> Runner
+    Runner --> Courier
+    Courier --> Messenger
+    Messenger --> Postrider
+    Postrider --> Postmaster
+
+    %% Finance Branch
+    Merchant --> Assayer
+    Assayer --> Moneychanger
+    Moneychanger --> Moneylender
+    Moneylender --> Banker
+    Banker --> Goldsmith
+
+    %% Accounting Branch
+    MerchStart --> Reckoner
+    Reckoner --> Accountant
+    Accountant --> Auditor
+  end
+
+  %% ===== HEALER DOMAIN =====
+  subgraph Healer[" HEALER "]
+    direction TB
+    HealStart[Lifeward]
+
+    %% Medical Branch
+    HealStart --> Nurse
+    Nurse --> Leech
+    Leech --> Physicker
+    Physicker --> Surgeon
+    Surgeon --> BarberSurgeon
+
+    %% Apothecary Branch
+    HealStart --> Rootdigger
+    Rootdigger --> Herbalist
+    Herbalist --> Apothecary
+    Apothecary --> Druggist
+
+    %% Specialized Branch
+    HealStart --> Bonesetter
+    HealStart --> Toothdrawer
+    HealStart --> Oculist
+    Nurse --> Midwife
+    Nurse --> Wetnurse
+
+    %% Plague Branch
+    Leech --> Plagdoctor
+  end
+
+  %% ===== AGRICULTURE DOMAIN =====
+  subgraph Agriculture[" AGRICULTURE "]
+    direction TB
+    AgriStart[Fieldhand]
+
+    %% Farming Branch
+    AgriStart --> Cottar
+    Cottar --> Villein
+    Villein --> Husbandman
+    Husbandman --> Plowman
+    Plowman --> Yeoman
+
+    %% Harvest Branch
+    AgriStart --> Gleaner
+    Gleaner --> Sower
+    Sower --> Reaper
+    Reaper --> Thresher
+
+    %% Herding Branch
+    AgriStart --> Gooseherd
+    Gooseherd --> Goatherd
+    Goatherd --> Swineherd
+    Swineherd --> Neatherd
+    Neatherd --> Shepherd
+    Shepherd --> Drover
+
+    %% Dairy Branch
+    AgriStart --> Milkmaid
+    Milkmaid --> Dairymaid
+    Dairymaid --> Buttermaker
+    Buttermaker --> Cheesewright
+
+    %% Specialty Farming Branch
+    AgriStart --> Beekeeper
+    Beekeeper --> Apiarist
+    AgriStart --> Orchardist
+    Orchardist --> Vinedresser
+    Vinedresser --> Vintner
+    AgriStart --> Hopper
+    AgriStart --> Flaxgrower
+    AgriStart --> Hempgrower
+
+    %% Poultry Branch
+    AgriStart --> Poulter
+    Poulter --> Eggcollector
+    Eggcollector --> Feathercollector
+  end
+
+  %% ===== FOOD & DRINK DOMAIN =====
+  subgraph FoodDrink[" FOOD & DRINK "]
+    direction TB
+    FoodStart[Kitchenhand]
+
+    %% Baking Branch
+    FoodStart --> Biscuitmaker
+    Biscuitmaker --> Piemaker
+    Piemaker --> Pastrycook
+    Pastrycook --> Baker
+    Baker --> Confectioner
+
+    %% Butchery Branch
+    FoodStart --> Slaughterman
+    Slaughterman --> Butcher
+    Butcher --> Sausagemaker
+    Sausagemaker --> Smoker
+
+    %% Brewing Branch
+    FoodStart --> Maltster
+    Maltster --> Alewife
+    Alewife --> Brewer
+    Brewer --> Cidermaker
+    Cidermaker --> Meadmaker
+    Meadmaker --> Distiller
+
+    %% Milling Branch
+    FoodStart --> Windmiller
+    Windmiller --> Watermiller
+    Watermiller --> Miller
+
+    %% Cooking Branch
+    FoodStart --> Scullion
+    Scullion --> Cook
+    Cook --> Roaster
+    Roaster --> Saucemaker
+    Saucemaker --> Soupmaker
+
+    %% Preservation Branch
+    FoodStart --> Salter
+    Salter --> Pickler
+    Pickler --> Smokehousekeeper
+    Smokehousekeeper --> Icehousekeeper
+  end
+
+  %% ===== TRANSPORTATION DOMAIN =====
+  subgraph Transportation[" TRANSPORTATION "]
+    direction TB
+    TransStart[Carrier]
+
+    %% Land Transport Branch
+    TransStart --> Porter
+    Porter --> Packman
+    Packman --> Carter
+    Carter --> Wagoner
+    Wagoner --> Teamster
+
+    %% Animal Driver Branch
+    TransStart --> Muleteer
+    Muleteer --> Drover
+
+    %% Water Transport Branch
+    TransStart --> Waterman
+    Waterman --> Ferryman
+    Ferryman --> Bargeman
+    Bargeman --> Lighterman
+
+    %% Dock Branch
+    TransStart --> Docker
+    Docker --> Longshoreman
+  end
+
+  %% ===== SANITATION DOMAIN =====
+  subgraph Sanitation[" SANITATION "]
+    direction TB
+    SanStart[Cleanser]
+
+    %% Waste Branch
+    SanStart --> Raker
+    Raker --> Scavenger
+    Scavenger --> Nightsoilman
+    Nightsoilman --> Gongfermour
+
+    %% Maintenance Branch
+    SanStart --> Chimneysweep
+    SanStart --> Linkboy
+    Linkboy --> Lamplighter
+
+    %% Pest Control Branch
+    SanStart --> Ratcatcher
+    Ratcatcher --> Molecatcher
+    Molecatcher --> Dogcatcher
+
+    %% Water Branch
+    SanStart --> Waterleader
+    Waterleader --> Wellkeeper
+
+    %% Town Service Branch
+    SanStart --> Crier
+    Crier --> Bellman
+  end
+
+  %% ===== FUNERAL DOMAIN =====
+  subgraph Funeral[" FUNERAL "]
+    direction TB
+    FunStart[Deathward]
+
+    %% Burial Branch
+    FunStart --> Gravedigger
+    Gravedigger --> Shrouder
+    Shrouder --> Sexton
+    Sexton --> Undertaker
+
+    %% Mourning Branch
+    FunStart --> Bellman
+    Bellman --> Mourner
+  end
+
+  %% ===== LEATHER & HIDE DOMAIN =====
+  subgraph LeatherHide[" LEATHER & HIDE "]
+    direction TB
+    LeathStart[Hidehand]
+
+    %% Leather Branch
+    LeathStart --> Skinner
+    Skinner --> Tanner
+    Tanner --> Currier
+    Currier --> Leatherworker
+
+    %% Saddlery Branch
+    Leatherworker --> Saddler
+    Saddler --> Loriner
+
+    %% Bookbinding Branch
+    Leatherworker --> Bookbinder
+
+    %% Parchment Branch
+    Skinner --> Parchmentmaker
+    Parchmentmaker --> Vellummaker
+
+    %% Fur Branch
+    Skinner --> Peltmonger
+    Peltmonger --> Furrier
+  end
+
+  %% ===== PIRACY DOMAIN =====
+  subgraph Piracy[" PIRACY "]
+    direction TB
+    PirStart[Seadog]
+
+    %% Pirate Branch
+    PirStart --> Swabby
+    Swabby --> Deckhand
+    Deckhand --> Pirate
+    Pirate --> Corsair
+    Corsair --> Buccaneer
+    Buccaneer --> Privateer
+    Privateer --> Captain
+  end
+
+  %% Connect all domains to start
+  Start --> Survivalist
+  Start --> Combat
+  Start --> Enforcer
+  Start --> Criminal
+  Start --> Hospitality
+  Start --> Explorer
+  Start --> Mage
+  Start --> Merchant
+  Start --> Healer
+  Start --> Agriculture
+  Start --> FoodDrink
+  Start --> Transportation
+  Start --> Sanitation
+  Start --> Funeral
+  Start --> LeatherHide
+  Start --> Piracy

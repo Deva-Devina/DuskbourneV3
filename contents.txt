@@ -1,0 +1,484 @@
+source/
+source/__init__.py
+---- File Content Start ----
+
+---- File Content End ----
+
+source/main.py
+---- File Content Start ----
+
+---- File Content End ----
+
+source/archives/
+source/archives/__init__.py
+---- File Content Start ----
+__all__ = [
+    "chronicle",
+    "codex",
+    "folio",
+    "ledger",
+    "reliquary",
+    "reverie",
+]
+---- File Content End ----
+
+source/archives/chronicle.py
+---- File Content Start ----
+# chronicle.py
+"""Records all events, actions, and occurrences within the simulation."""
+---- File Content End ----
+
+source/archives/codex.py
+---- File Content Start ----
+# codex.py
+"""Handles saving and loading the full state of the world and its entities."""
+---- File Content End ----
+
+source/archives/folio.py
+---- File Content Start ----
+# folio.py
+"""Captures incremental snapshots of the simulation at given ticks."""
+
+---- File Content End ----
+
+source/archives/ledger.py
+---- File Content Start ----
+# ledger.py
+"""Summarizes aggregated statistics for agents, systems, and environment."""
+
+---- File Content End ----
+
+source/archives/reliquary.py
+---- File Content Start ----
+# reliquary.py
+"""Stores persistent agent memories, learned knowledge, and experiences."""
+
+---- File Content End ----
+
+source/archives/reverie.py
+---- File Content Start ----
+# reverie.py
+"""Allows replaying or visualizing past events for analysis or inspection."""
+
+---- File Content End ----
+
+source/components/
+source/components/__init__.py
+---- File Content Start ----
+__all__ = [
+    "agent",
+    "flora",
+    "item", 
+    "liquid",
+    "mineral"
+]
+---- File Content End ----
+
+source/components/agent/
+source/components/agent/__init__.py
+---- File Content Start ----
+__all__ = [
+    "callings",
+    "cognis",
+    "corpus",
+    "espial",
+    "larder"
+]
+---- File Content End ----
+
+source/components/agent/callings.py
+---- File Content Start ----
+# callings.py
+"""Defines social roles, professions, and vocations for agents."""
+
+---- File Content End ----
+
+source/components/agent/cognis.py
+---- File Content Start ----
+# cognis.py
+"""Contains mental faculties, decision-making logic, and willpower."""
+
+---- File Content End ----
+
+source/components/agent/corpus.py
+---- File Content Start ----
+# corpus.py
+"""Holds physical stats, health, body properties, and needs."""
+
+---- File Content End ----
+
+source/components/agent/espial.py
+---- File Content Start ----
+# espial.py
+"""Represents perception, awareness, and sensory input."""
+
+---- File Content End ----
+
+source/components/agent/larder.py
+---- File Content Start ----
+# larder.py
+"""Manages inventory and carried items."""
+
+---- File Content End ----
+
+source/components/flora/
+source/components/flora/__init__.py
+---- File Content Start ----
+__all__ = ["bounty", "radix", "verdancy"]
+---- File Content End ----
+
+source/components/flora/bounty.py
+---- File Content Start ----
+# bounty.py
+"""Tracks yield, resources, or benefits produced by plants."""
+
+---- File Content End ----
+
+source/components/flora/radix.py
+---- File Content Start ----
+# radix.py
+"""Represents roots, foundational structure, and growth patterns."""
+
+---- File Content End ----
+
+source/components/flora/verdancy.py
+---- File Content Start ----
+# verdancy.py
+"""Tracks vitality, health, and environmental adaptation of plants."""
+
+---- File Content End ----
+
+source/components/item/
+source/components/item/__init__.py
+---- File Content Start ----
+__all__ = ["fetter", "form", "imprint"]
+---- File Content End ----
+
+source/components/item/fetter.py
+---- File Content Start ----
+# fetter.py
+"""Indicates ownership, bindings, or agent-item relationships."""
+
+---- File Content End ----
+
+source/components/item/form.py
+---- File Content Start ----
+# form.py
+"""Defines shape, physical attributes, and structural data of items."""
+
+---- File Content End ----
+
+source/components/item/imprint.py
+---- File Content Start ----
+# imprint.py
+"""Stores magical, historical, or special properties of items."""
+
+---- File Content End ----
+
+source/components/liquid/
+source/components/liquid/__init__.py
+---- File Content Start ----
+
+__all__ = ["essence", "flow", "temper"]
+---- File Content End ----
+
+source/components/liquid/essence.py
+---- File Content Start ----
+# essence.py
+"""Captures core properties and intrinsic nature of the liquid."""
+
+
+---- File Content End ----
+
+source/components/liquid/flow.py
+---- File Content Start ----
+# flow.py
+"""Represents movement, currents, or interactions with surfaces."""
+
+
+---- File Content End ----
+
+source/components/liquid/temper.py
+---- File Content Start ----
+# temper.py
+"""Tracks chemical, magical, or behavioral characteristics of liquids."""
+---- File Content End ----
+
+source/components/mineral/
+source/components/mineral/__init__.py
+---- File Content Start ----
+__all__ = ["centre", "resonance", "strata"]
+---- File Content End ----
+
+source/components/mineral/centre.py
+---- File Content Start ----
+# centre.py
+"""Represents the core or heart of the mineral."""
+
+---- File Content End ----
+
+source/components/mineral/resonance.py
+---- File Content Start ----
+# resonance.py
+"""Tracks hardness, vibrations, or energy-based properties."""
+
+---- File Content End ----
+
+source/components/mineral/strata.py
+---- File Content Start ----
+# strata.py
+"""Represents layers, composition, and formation history of the mineral."""
+
+---- File Content End ----
+
+source/entities/
+source/entities/__init__.py
+---- File Content Start ----
+__all__ = ["agent", "flora", "items", "liquid", "mineral"]
+---- File Content End ----
+
+source/entities/agent.py
+---- File Content Start ----
+# agent.py
+"""Defines the Agent entity by combining its modular components."""
+
+---- File Content End ----
+
+source/entities/flora.py
+---- File Content Start ----
+# flora.py
+"""Defines the Flora entity composed of its botanical components."""
+
+---- File Content End ----
+
+source/entities/items.py
+---- File Content Start ----
+# items.py
+"""Defines generic Item entities constructed from components."""
+---- File Content End ----
+
+source/entities/liquid.py
+---- File Content Start ----
+# liquid.py
+"""Defines Liquid entities using their component structure."""
+
+---- File Content End ----
+
+source/entities/mineral.py
+---- File Content Start ----
+# mineral.py
+"""Defines Mineral entities from core components."""
+---- File Content End ----
+
+source/environment/
+source/environment/__init__.py
+---- File Content Start ----
+__all__ = ["crucible", "expanse", "physics", "portents", "tempest"]
+---- File Content End ----
+
+source/environment/crucible.py
+---- File Content Start ----
+# crucible.py
+"""Central hub of environmental interactions and global state."""
+
+---- File Content End ----
+
+source/environment/expanse.py
+---- File Content Start ----
+# expanse.py
+"""Represents the simulated space or world layout."""
+
+---- File Content End ----
+
+source/environment/physics.py
+---- File Content Start ----
+# physics.py
+"""Governs physical laws, collisions, and forces."""
+
+---- File Content End ----
+
+source/environment/portents.py
+---- File Content Start ----
+# portents.py
+"""Tracks events, omens, or stochastic phenomena in the world."""
+
+---- File Content End ----
+
+source/environment/tempest.py
+---- File Content Start ----
+# tempest.py
+"""Manages weather, storms, and climatic effects."""
+
+---- File Content End ----
+
+source/systems/
+source/systems/__init__.py
+---- File Content Start ----
+
+__all__ = [
+    "aether",
+    "ascendance",
+    "concord",
+    "conflux",
+    "dissolution",
+    "noesis",
+    "praxis",
+    "pulse",
+    "toil",
+]
+---- File Content End ----
+
+source/systems/aether.py
+---- File Content Start ----
+# aether.py
+"""Dispatcher of events, the unseen breath that carries signals between all systems."""
+
+---- File Content End ----
+
+source/systems/ascendance.py
+---- File Content Start ----
+# ascendance.py
+"""Governs skill growth, evolution, and improvement of agents over time."""
+---- File Content End ----
+
+source/systems/concord.py
+---- File Content Start ----
+# concord.py
+"""Handles crafting, synthesis, and the creation of new forms from components."""
+---- File Content End ----
+
+source/systems/conflux.py
+---- File Content Start ----
+# conflux.py
+"""Manages flows, rivers, currents, and resource interactions throughout the world."""
+---- File Content End ----
+
+source/systems/dissolution.py
+---- File Content Start ----
+# dissolution.py
+"""Oversees erosion, decay, and natural degradation of entities and environment."""
+---- File Content End ----
+
+source/systems/noesis.py
+---- File Content Start ----
+# noesis.py
+"""Processes cognition, decision-making, and AI behaviors for agents."""
+---- File Content End ----
+
+source/systems/praxis.py
+---- File Content Start ----
+# praxis.py
+"""Executes actions, applying agent intent to the world with precision."""
+---- File Content End ----
+
+source/systems/toil.py
+---- File Content Start ----
+# toil.py
+"""Governs labor, professions, social structures, and societal interactions."""
+---- File Content End ----
+
+source/utilities/
+source/utilities/__init__.py
+---- File Content Start ----
+__all__ = ["axioms", "grimoire", "incantations", "rites", "scrying", "tome"]
+---- File Content End ----
+
+source/utilities/axioms.py
+---- File Content Start ----
+# axioms.py
+"""Stores constants and immutable values for the simulation."""
+
+---- File Content End ----
+
+source/utilities/grimoire.py
+---- File Content Start ----
+
+# grimoire.py
+"""Contains recipes, crafting formulas, and combinatorial rules."""
+
+---- File Content End ----
+
+source/utilities/incantations.py
+---- File Content Start ----
+
+# incantations.py
+"""Unit tests and validation routines for the simulation."""
+
+---- File Content End ----
+
+source/utilities/rites.py
+---- File Content Start ----
+
+# rites.py
+"""Helper functions and small utilities used across modules."""
+
+---- File Content End ----
+
+source/utilities/scrying.py
+---- File Content Start ----
+
+# scrying.py
+"""Tools for debugging, visualization, or inspection of simulation state."""
+
+---- File Content End ----
+
+source/utilities/tome.py
+---- File Content Start ----
+
+# tome.py
+"""Configuration parameters and world initialization data."""
+
+---- File Content End ----
+
+source/visuals/
+source/visuals/__init__.py
+---- File Content Start ----
+
+__all__ = [
+    "auras",
+    "focus",
+    "sigils",
+    "veil",
+    "visage",
+]
+---- File Content End ----
+
+source/visuals/auras.py
+---- File Content Start ----
+# auras.py
+"""Handles particle effects, lighting, and magical/environmental visuals."""
+
+---- File Content End ----
+
+source/visuals/focus.py
+---- File Content Start ----
+
+# focus.py
+"""Manages camera movement, viewport, and scene focus."""
+
+---- File Content End ----
+
+source/visuals/sigils.py
+---- File Content Start ----
+
+# sigils.py
+"""Draws UI elements, HUD, and information glyphs."""
+
+---- File Content End ----
+
+source/visuals/veil.py
+---- File Content Start ----
+
+# veil.py
+"""Renders the world, entities, and overall visuals to the screen."""
+
+---- File Content End ----
+
+source/visuals/visage.py
+---- File Content Start ----
+
+# visage.py
+"""Manages sprites, animations, and entity appearances."""
+
+---- File Content End ----
+

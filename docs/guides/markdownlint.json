@@ -1,0 +1,8 @@
+{
+	"default": true,
+	"MD022": true,
+	"MD030": { "ul_single": 1, "ol_single": 1 },
+	"MD046": { "style": "fenced" },
+	"MD031": true,
+	"MD047": true
+}

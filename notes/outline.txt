@@ -1,0 +1,128 @@
+# Framework Outline
+
+## **1. Systems**
+These are the backbone of the game logic, governing how entities interact with the environment and each other. To ensure clarity and modularity, group systems into categories:
+
+### **Core Systems**
+- **Needs System**: Tracks hunger, thirst, rest, and other survival needs.
+- **Stats System**: Governs health, stamina, and other numerical attributes.
+- **Skills System**: Allows progression and specialization in various abilities.
+- **Personality System**: Defines traits, quirks, and emotional tendencies.
+
+### **Environmental Systems**
+- **Worldgen System**: Procedural generation of the map and its elements.
+- **Weather System**: Dynamic conditions like rain, storms, and temperature.
+- **Time System**: Governs day-night cycles, seasons, and aging.
+
+### **Interaction Systems**
+- **Economy System**: Tracks trade, currency, and resource flow.
+- **Reputation System**: Determines social standings and faction relationships.
+- **Decisions System**: Handles choices and their consequences.
+- **Behavior System**: AI-driven actions and reactions of entities.
+
+### **Specialized Systems**
+- **Biology System**: Governs life processes like growth, reproduction, and decay.
+- **Aging System**: Tracks entity lifespans and generational changes.
+- **Resources System**: Manages renewable and non-renewable materials.
+- **Events System**: Triggers narrative or environmental occurrences.
+
+---
+
+## **2. Entities**
+Entities are the tangible or intangible objects that populate the world. Define their interactions with systems and mechanics.
+
+### **Living Entities**
+- **Fauna Entity**: Animals and their behaviors.
+- **Insectiod Entity**: Giant Insects and their behaviors.
+- **Repltile Entity**: Giant Reptiles and their behavior.
+- **Flora Entity**: Plants, fungi, and their ecological roles.
+
+### **Material Entities**
+- **Items Entity**: Tools, weapons, buildings, furntiure, work benches, artifacts, and consumables.
+- **Liquids Entity**: Water, blood, potions, and other fluids.
+- **Minerals Entity**: Rocks, ores, crystals, and other geological features.
+
+---
+
+## **3. Mechanics**
+Mechanics define how systems and entities operate. These are the rules and processes that govern the game world.
+
+### **Biological Mechanics**
+- **Biology Mechanics**: Growth, reproduction, and environmental adaptation.
+- **DNA Mechanics**: Genetic inheritance
+- **Aging Mechanics**: Effects of time on entities and their abilities.
+
+### **Action Mechanics**
+- **Actions Mechanics**: Movement, combat, interaction, magic, crafting.
+- **Game Actions Mechanics**: Player-controlled or AI-driven activities.
+- **Bloodline Mechanics**: Lineage, ancestry, and inherited traits.
+
+### **Crafting Mechanics**
+- **Items and Crafting Mechanics**: Resource usage, recipes, and creation.
+- **Recipes Mechanics**: Specific instructions for crafting items.
+
+### **Social Mechanics**
+- **Personality Mechanics**: Traits influencing decisions and relationships.
+- **Reputation Mechanics**: Social standing and consequences.
+- **Clans Mechanics**: Group dynamics and leadership structures.
+
+---
+
+## **4. Society**
+This category governs social interactions, hierarchies, and collective behavior. It overlaps with mechanics but focuses on broader societal dynamics. All information must be explicitly shared between fauna and reptiles but not insects.
+
+### **Behavior and Interaction**
+- **Behavior Mechanics**: AI-driven social responses.
+- **Interactions Mechanics**: Trade, alliances, and conflicts.
+
+### **Structures**
+- **Clans Mechanics**: Factions, tribes, and their internal politics.
+- **Laws Mechanics**: Rules governing societal order and punishment.
+
+### **Emotions and Learning**
+- **Emotions Mechanics**: Fear, love, anger, and their effects.
+- **Learning Mechanics**: Knowledge acquisition and skill development.
+
+---
+
+## **5. Survival**
+Survival mechanics focus on the player's or entities' ability to endure challenges.
+
+### **Basic Needs**
+- **Needs Mechanics**: Hunger, thirst, shelter, and health.
+- **Effects Mechanics**: Status effects like poison, fatigue, or buffs.
+
+### **Tools and Equipment**
+- **Equipment Mechanics**: Armor, clothing, and loadout management.
+- **Tools Mechanics**: Utility items for survival and crafting.
+
+### **Magic**
+- **Magic Mechanics**: Rituals, spells, and supernatural effects.
+
+---
+
+## **6. World**
+The world category governs the physical and abstract aspects of the environment itself.
+
+### **Physical Elements**
+- **Tiles**: Base units of the map, defining terrain and interactable spaces.
+- **Biomes**: Distinct regions with unique flora, fauna, and weather.
+
+### **Dynamic Elements**
+- **Weather**: Seasonal and random atmospheric changes.
+- **Time**: Cycles, progression, and historical tracking.
+
+### **Generative Elements**
+- **Worldgen**: Procedural generation of the map and its contents.
+- **Resources**: Renewable and finite materials distributed across biomes.
+
+---
+
+## **How to Use This Framework**
+1. **Prioritize Interconnectivity**: Ensure systems, entities, mechanics, and society interact seamlessly. For example:
+   - **The Needs System** integrates with **Survival Mechanics** and **Behavior Mechanics**.
+   - **Reputation System** affects **Clans Mechanics** and **Economy System**.
+
+2. **Balance Complexity**: Avoid overwhelming players with overly intricate mechanics. Provide intuitive pathways for understanding systems.
+
+3. **Iterate and Test**: Prototype each system individually, then test their integration.

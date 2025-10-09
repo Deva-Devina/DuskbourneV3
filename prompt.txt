@@ -1,0 +1,1930 @@
+In Python and TypeScript, using Pygame and PyBox2D, create a complete and richly detailed 2D top-down life survival simulation. The world must be procedurally generated beginning with the creation of tectonic plates and resolving the interactions between them. This includes simulating collisions, spreading zones, subduction, and rifting, which define the elevation map and the formation of mountain ranges, valleys, basins, and continental shapes. From there, simulate polar ice cap distribution and melting patterns, wind currents, temperature gradients, river pathing from mountain runoff, lake formation in basins, and overall water flow. These elements form a dynamic environmental baseline, upon which biomes are then logically and procedurally placed based on local combinations of temperature, latitude, moisture, and elevation.
+Each biome is defined with precision. Boreal Forests exist between -10 to 15°C, latitudes 50 to 70°, with moisture levels from 0.40 to 0.60 and elevation between 200 to 1500 meters. Deciduous Forests thrive at 0 to 25°C, latitudes 30 to 60°, moisture between 0.50 to 0.80, and elevations up to 1200 meters. Rainforests flourish in 24 to 30°C, latitudes 0 to 15°, moisture from 0.80 to 1.00, and elevations under 1000 meters. Tundras span -30 to 5°C, latitudes 60 to 80°, moisture from 0.20 to 0.50, and elevations up to 1000 meters. Steppes survive in -5 to 25°C, latitudes 40 to 60°, with 0.20 to 0.40 moisture and elevations from 200 to 1500 meters. Savannas bask in 20 to 30°C, latitudes 10 to 20°, moisture from 0.30 to 0.60, and elevations up to 1200 meters. Polar Deserts endure -50 to 0°C, latitudes 70 to 90°, 0.00 to 0.20 moisture, and up to 3000 meters elevation. Semi-Arid Deserts range from -5 to 20°C, latitudes 30 to 50°, moisture 0.10 to 0.30, and elevation 500 to 2000 meters. Sand Deserts reach 20 to 45°C, latitudes 15 to 30°, moisture 0.00 to 0.15, and elevations under 1000 meters. Heaths exist in 5 to 20°C, latitudes 45 to 60°, moisture from 0.40 to 0.70, and elevation between 100 to 1000 meters. Chaparrals live in 10 to 30°C, latitudes 30 to 40°, moisture 0.30 to 0.50, and elevations 100 to 1200 meters. Swamps cover 5 to 30°C, latitudes 0 to 50°, moisture from 0.70 to 1.00, and elevation between 0 to 200 meters. Oceans range from 200 to 10,000 meters deep, with surface temperatures from -2 to 30°C and constant moisture at 1.00, impacting climate and providing salt, minerals, and aquatic resources. Coastal areas span 0 to 30°C, latitudes 0 to 60°, 0.50 to 1.00 moisture, and elevations 0 to 200 meters, featuring dunes, cliffs, beaches, estuaries, and tidal patterns shaped by wind.
+These biomes belong to larger biome groups: Forests (Boreal, Deciduous, Rainforest), Grasslands (Steppe, Savanna), Deserts (Polar, Semi-Arid, Sand), Wetlands (Swamp), Highlands (Tundra, Heath), Rocklands (Chaparral), and Coastal (Ocean, Coastal). Each biome contains abundant resources categorized by use: wood, stone, gems, metals, herbs, fungi, hides, clay, fibers, fuel, wax, shells, coral, bone, mud, ice, and more. Containers are crafted from bark, clay, resin, fibers, stone, roots, crystal, fungi, shells, hides, and metals, each with unique durability, fragility, and capacity.
+Four groups of ten agents inhabit this living world. Each agent has a unique DNA strand that determines physical stats and modular visual appearance only, including body type, facial structure, tail and ear types, hairstyle and color, skin tone, and layered clothing. Agents are animated using PyBox2D skeletal rigs for modular and realistic motion. Each agent also has a range of hearing and a dynamic line of sight that is affected by obstacles, lighting, weather, and movement, allowing perception to feel grounded and reactive within the environment.
+Agents must survive by meeting layered physical and emotional needs. They carry items, equip tools, and use a crafting system that supports recipes by ID or tag, allowing substitutions and experimentation. Items have durability, material, spoilage, effects, and stack size, and can grant buffs, debuffs, or enchantments. Social dynamics include relationships like parent, friend, rival, mentor, and betrayer, with reputations shaped by memory, gossip, and observed behavior.
+Agents form and break relationships, including friendship, rivalry, mentorship, and romance, depending on compatibility and shared experiences. If two agents of opposite sex share a strong enough bond, they can reproduce, generating offspring with inherited DNA and traits. Children are taught by parents and other agents via direct instruction and observation. Personality traits evolve across ten life stages—temperament, interaction, emotion, cognition, socialization, identity, purpose, morals, perspective, and legacy—and are influenced by lived experiences. Skills like farming, hunting, smithing, leadership, spellcraft, and deception are tied to stats, improve through practice, and can be passed between agents.
+The simulation is modular and component-based, with YAML-driven data and enums for types, statuses, and tags. A tick-based clock drives day/night cycles, seasons, and celestial events. The UI shows layered sprites with overlays for injuries, emotions, weather, biomes, and group symbols. Weather includes fog, storms, blizzards, heatwaves, droughts, and frost, affecting visibility, health, and survival. Plants grow, reproduce, and decay; ecosystems evolve; disasters like floods, wildfires, plagues, and invasions reshape survival.
+🧠 Ambitious Simulation Goals
+This project is an ambitious life simulation game that combines:
+AI agent psychology (needs, emotions, memories, skills)
+Complex crafting/alchemy system with proper TypeScript architecture
+Procedural world generation with tectonics, climate, hydrology, and biomes
+Web-based interface for real-time interaction
+Full-stack architecture (Python backend + JS/TS frontend)
+🚀 Next Development Opportunities
+Complete the TypeScript migration – Convert game.js to TypeScript
+Expand the crafting system – Add more recipes, resources, and item types
+Agent behavior – Implement decision-making, social interactions, reproduction
+World simulation – Weather, seasons, economy, NPCs
+Save/load system – Persistent game state
+💧 Needs
+Visible Needs:
+    - Health
+    - Thirst
+    - Hunger
+    - Energy
+    - Bladder
+    - Mana
+    - Hygiene
+    - Social
+Hidden Needs
+    - Temperature
+    - Pain
+    - Sanity
+    - Stress
+    - Morale
+    - Motivation
+    - Focus
+    - Enjoyment
+Each has min/max values, decay rates, urgency priorities, and specific consequences when unmet. (e.g., Thirst decays fastest, Mana fuels spellcraft, Stress reduces focus, Social affects morale, etc.)
+💪 Stats
+Core Stats:
+    - Stamina
+    - Strength
+    - Dexterity
+    - Perception
+    - Willpower
+Advanced stats:
+    - Endurance = Strength + Stamina
+    - Prowess = Strength + Dexterity
+    - Finesse = Dexterity + Perception
+    - Conviction = Willpower + Perception
+    - Vitality = Stamina + Willpower
+Derived stats:
+    - Health = (Endurance + Vitality) × 10
+    - Mana = (Conviction + Finesse) × 10
+    - Vigilance = Vitality + Finesse
+    - Intuition = Conviction + Finesse
+    - Resilience = Endurance + Vitality
+Stats interact with needs (e.g., Stamina slows hunger decay, Willpower buffers stress).
+🛠️ Skills
+Farming, Mining, Charisma, Logging, Foraging, Combat, Smithing, Cooking, Healing, Carpentry, Taming, Tracking, Tailoring, Crafting, Engineering, Spellcraft, Alchemy, Navigation, Negotiation, Leadership, Deception, Bartering, Observation, Design, Tactics, Stealth, Performance, Communication, Earthwork, Masonry, Architecture, Accounting, First Aid, Spiritual Healing.
+Each skill has a primary stat, decay rate, XP tiers (0→100), synergies with others, actions that improve them and professions that they algin with.
+⚔️ Actions
+Movement: Walk, Run, Jump, Climb, Crouch.
+Interaction: Inspect, Pick Up, Use, Speak, Trade.
+Combat: Attack, Defend, Dodge, Special Ability, Equip/Swap.
+Utility: Craft, Heal, Rest, Signal.
+Social: Befriend, Intimidate, Persuade, Lie.
+Tactical: Wait, Scout, Prepare, Distract, Camouflage.
+Construction: Build, Repair, Survey, Excavate.
+Resource: Plant, Harvest, Tame, Hunt, Fish, Mine, Chop.
+Each action ties to weighted stat/skill checks.
+🧰 Crafting Stations
+Anvil, Loom, Altar, Kiln/Furnace, Mortar & Pestle, Crafting Table.
+Each station combines stats and skills to produce tools, weapons, clothing, magical items, and structures.
+# Biome Template
+Biomes are dynamic, procedurally generated ecosystems that define the environmental, ecological, and atmospheric conditions of a region.
+* * *
+## Biome Data Table (Entry Example)
+|Biome      | Temp Range | Moisture Range | Altitude Range | Notes |
+|-----------|------------|----------------|----------------|-------|
+|Boreal Forest 🌲 | 0.00–0.20  |  0.40–1.00  |  0.00–0.60  |  Cold, wet, low to mid elevations |
+|Deciduous Forest 🍂 | 0.30–0.60  |  0.40–0.80  |  0.00–0.50  |  Mild, moderately wet lowlands |
+|Rainforest 🌴 | 0.70–1.00  |  0.70–1.00  |  0.00–0.50   |  Hot, very wet lowlands |
+|Tundra ❄️ | 0.00–0.20  |  0.10–0.50  |  0.00–0.50   |  Cold, sparse moisture, low to mid elevations |
+|Steppe 🌾 | 0.30–0.60  |  0.20–0.50  |  0.00–0.50   |  Temperate grasslands with seasonal extremes |
+|Savanna 🦒 | 0.60–1.00  |  0.30–0.60  |  0.00–0.40   |  Hot grasslands with seasonal rains |
+|Polar Desert 🏔️ | 0.00–0.10  |  0.00–0.20  |  0.00–0.50   |  Frozen barren, very dry, low to mid elevations |
+|Desert 🏜️ | 0.60–0.90  |  0.10–0.30  |  0.00–0.50   |  Hot, dry with more moisture than typical deserts |
+|Swamp 🌿 | 0.60–1.00  |  0.60–1.00  |  0.00–0.20   |  Hot, waterlogged lowlands with high humidity |
+|Coral Reef 🪸 | 0.70–1.00  |  0.60–1.00  |  0.00–0.10   |  Warm shallow seas, high biodiversity |
+* * *
+## 🌿 Boreal Forest
+**Tree:**
+- Height: 48–80px
+- Density: Medium-high
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Hard Pine Wood: Dense and durable wood for construction.
+- Amber Resin: Sticky sap for potions and adhesives.
+- Frost Needles: Sharp pine needles with medicinal uses.
+- Magic Affinity: ❄️ Frost • 🛡️ Endurance
+- Hardness: 7
+- Regrowth: 120–180 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate–Wet
+- Elevation: Lowland to Highland
+- Temperature: -20°C to 10°C
+- Crafting: Structure frames, tool wood, resin for potions, incense
+**Bush:**
+- Height: 8–12px
+- Density: High
+- Bloom: Early Summer
+- Edible Yield: Medium
+- Yield:
+- Snow Berries: Cold-resistant berries with subtle sweetness.
+- Shadowfruit: Dark-hued berries with magical properties.
+- Knotted Twigs: Tough twigs for binding or weaving.
+- Magic Affinity: 🌘 Shadows • 👁️ Clarity
+- Hardness: 2
+- Regrowth: 45–60 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland–Highland
+- Temperature: -10°C to 12°C
+- Crafting: Dyes, preserves, elixirs
+**Flower:**
+- Height: 10–16px
+- Density: Sparse
+- Bloom: Mid Summer
+- Edible Yield: Low
+- Yield:
+- Ice Petals: Delicate white flowers for frost potions.
+- Dream Blooms: Rare flowers with calming effects.
+- Magic Affinity: 🌙 Dreams • 🔮 Insight
+- Hardness: 1
+- Regrowth: 30–50 days
+- Rarity: Uncommon
+- Toxicity: Mild
+- Soil Moisture: Dry–Moderate
+- Elevation: Highland–Alpine
+- Temperature: -5°C to 10°C
+- Crafting: Dream potions, oils
+**Vegetable:**
+- Height: 12–24px
+- Density: Medium
+- Growth Cycle: 60 days
+- Edible Yield: Root
+- Yield:
+- Root Tubers: Starchy roots adapted to cold soils.
+- Winter Greens: Hardy leafy vegetables for survival.
+- Magic Affinity: ❄️ Frost • 🌱 Growth
+- Hardness: 3
+- Regrowth: Multiple Harvests
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: -10°C to 10°C
+- Crafting: Food, medicine
+**Vine / Fiber Plant:**
+- Length: 20–30px
+- Spread: Climbing
+- Growth Cycle: 45 days
+- Edible Yield: None
+- Fiber Yield: Medium
+- Yield:
+- Frost Vines: Tough, frost-resistant vines for fiber.
+- Snowflax: A fibrous plant for weaving and crafting.
+- Magic Affinity: ❄️ Frost • 🌱 Growth
+- Flexibility: 7
+- Regrowth: 30 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: -10°C to 10°C
+- Crafting: Rope, cloth
+* * *
+## 🌿 Deciduous Forest
+**Tree:**
+- Height: 64–96px
+- Density: Medium
+- Bloom: Spring/Fall
+- Edible Yield: Medium
+- Yield:
+- Maple Wood: Smooth wood for furniture and tools.
+- Sweet Sap: Syrupy sap for food and rituals.
+- Autumn Leaves: Vibrant leaves with magical energy.
+- Magic Affinity: 🛡️ Protection • 🌀 Memory
+- Hardness: 8
+- Regrowth: 200–300 days
+- Rarity: Common
+- Toxicity: Mild
+- Soil Moisture: Moderate
+- Elevation: Lowland–Highland
+- Temperature: 5–25°C
+- Crafting: Furniture, leather prep, food, memory rituals
+**Bush:**
+- Height: 16–24px
+- Density: Medium
+- Bloom: Late Spring
+- Edible Yield: High
+- Yield:
+- Plump Berries: Juicy berries for food or dyes.
+- Amberfruit: Golden berries with alchemical uses.
+- Fragrant Twigs: Aromatic twigs for incense.
+- Magic Affinity: 🧠 Wisdom • 🔆 Energy
+- Hardness: 3
+- Regrowth: 90–120 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: 8–24°
+- Crafting: Food, stimulant teas, carved charms
+**Flower:**
+- Height: 12–20px
+- Density: Moderate
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Velvet Petals: Soft flowers for decoration or salves.
+- Healing Blooms: Flowers with restorative properties.
+- Magic Affinity: 💖 Restoration • 🍃 Nature
+- Hardness: 1
+- Regrowth: 50–80 days
+- Rarity: Uncommon
+- Toxicity: Mild
+- Soil Moisture: Moist
+- Elevation: Lowland–Highland
+- Temperature: 7–22°C
+- Crafting: Healing salves, antiseptics, rituals
+**Vegetable:**
+- Height: 12–24px
+- Density: Medium
+- Growth Cycle: 60 days
+- Edible Yield: Leaf
+- Yield:
+- Forest Squash: Large, hearty vegetables for food.
+- Wild Root: A fibrous root with culinary uses.
+- Magic Affinity: 🍃 Nature • 🌱 Growth
+- Hardness: 4
+- Regrowth: Multiple Harvests
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: 5–25°C
+- Crafting: Food, medicine
+**Vine / Fiber Plant:**
+- Length: 20–30px
+- Spread: Climbing
+- Growth Cycle: 60 days
+- Edible Yield: None
+- Fiber Yield: Medium
+- Yield:
+- Woodland Vines: Flexible vines for crafting.
+- Leaffiber: A fibrous plant used for textiles.
+- Magic Affinity: 🍃 Nature • 🌱 Growth
+- Flexibility: 8
+- Regrowth: 30 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: 5–25°C
+- Crafting: Rope, cloth
+* * *
+## 🌿 Tropical Rainforest
+**Tree:**
+- Height: 128–160px
+- Density: High
+- Bloom: Spring
+- Edible Yield: Medium
+- Yield:
+- Jungle Hardwood: Dense wood for exotic crafting.
+- Sun Sap: Golden resin with magical properties.
+- Mist Leaves: Large, moisture-rich leaves.
+- Magic Affinity: 🌞 Sunlight • 🌱 Growth
+- Hardness: 9
+- Regrowth: 180–240 days
+- Rarity: Uncommon
+- Toxicity: Mild
+- Soil Moisture: Wet
+- Elevation: Lowland
+- Temperature: 20–30°C
+- Crafting: Furniture, exotic wood, potion bases, clothing
+**Bush:**
+- Height: 16–24px
+- Density: Medium
+- Bloom: Year-round
+- Edible Yield: High
+- Yield:
+- Exotic Berries: Bright, flavorful berries for trade.
+- Spiked Pods: Thorny fruits with defensive uses.
+- Fragrant Shoots: Aromatic stems for teas.
+- Magic Affinity: 🧠 Focus • 🧘 Balance
+- Hardness: 4
+- Regrowth: 90–120 days
+- Rarity: Uncommon
+- Toxicity: None
+- Soil Moisture: High
+- Elevation: Lowland
+- Temperature: 18–28°
+- Crafting: Beverages, trade goods
+**Flower:**
+- Height: 6–10px
+- Density: Low
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Radiant Blooms: Bright flowers used in dyes or perfumes.
+- Serenity Blossoms: Flowers with calming effects.
+- Magic Affinity: 🌙 Serenity • 💫 Beauty
+- Hardness: 1
+- Regrowth: 45–60 days
+- Rarity: Rare
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: 20–30°C
+- Crafting: Elixirs, exotic dyes, perfumes
+**Vegetable:**
+- Height: 12–24px
+- Density: Medium
+- Growth Cycle: 60 days
+- Edible Yield: Root
+- Yield:
+- Rainroot: Starchy tubers for sustenance.
+- Jungle Greens: Nutrient-rich leafy vegetables.
+- Magic Affinity: 🌱 Growth • 🌞 Sunlight
+- Hardness: 4
+- Regrowth: Multiple Harvests
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: High
+- Elevation: Lowland
+- Temperature: 20–30°C
+- Crafting: Food, medicine
+**Vine / Fiber Plant:**
+- Length: 30–40px
+- Spread: Climbing
+- Growth Cycle: 60 days
+- Edible Yield: None
+- Fiber Yield: High
+- Yield:
+- Lianas: Strong rainforest vines for fiber and ropes.
+- Silkgrass: A soft, fibrous plant for textiles.
+- Magic Affinity: 🌱 Growth • 🌞 Sunlight
+- Flexibility: 9
+- Regrowth: 30 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: High
+- Elevation: Lowland
+- Temperature: 20–30°C
+- Crafting: Rope, cloth
+* * *
+## 🌿 Tundra
+**Tree:**
+- Height: 48–72px
+- Density: Sparse
+- Bloom: Summer
+- Edible Yield: Low
+- Yield:
+- Coldwood: Sparse, hardy wood for firewood.
+- Ice Sap: Clear resin with frost affinity.
+- Snow Bark: Pale bark with insulating properties.
+- Magic Affinity: ❄️ Frost • 🛡️ Endurance
+- Hardness: 6
+- Regrowth: 100–140 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland–Highland
+- Temperature: -15°C to 10°C
+- Crafting: Resin, firewood, tools
+**Bush:**
+- Height: 8–12px
+- Density: Medium
+- Bloom: Late Spring
+- Edible Yield: Low
+- Yield:
+- Frozen Berries: Small, tart berries for survival.
+- Hard Pods: Tough seed casings for crafting.
+- Low Twigs: Short, sturdy twigs for fuel.
+- Magic Affinity: ❄️ Frost • 🌬️ Wind
+- Hardness: 3
+- Regrowth: 45–60 days
+- Rarity: Common
+- Toxicity: Mild
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: -10°C to 15°C
+- Crafting: Medicinal oils, dyes
+**Flower:**
+- Height: 8–12px
+- Density: Sparse
+- Bloom: Early Spring
+- Edible Yield: Low
+- Yield:
+- Frost Blooms: Tiny flowers with magical frost energy.
+- Wind Petals: Delicate flowers for rituals.
+- Magic Affinity: 🌙 Dreaming • ❄️ Cold
+- Hardness: 1
+- Regrowth: 30–50 days
+- Rarity: Uncommon
+- Toxicity: Mild
+- Soil Moisture: Moist–Wet
+- Elevation: Highland–Alpine
+- Temperature: -5°C to 10°C
+- Crafting: Medicinal teas, healing potions
+**Vegetable:**
+- Height: 12–24px
+- Density: Medium
+- Growth Cycle: 60 days
+- Edible Yield: Root
+- Yield:
+- Arctic Root: Starchy roots for food.
+- Tundra Greens: Bitter leafy vegetables.
+- Magic Affinity: ❄️ Frost • 🌱 Growth
+- Hardness: 4
+- Regrowth: Multiple Harvests
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: -15°C to 10°C
+- Crafting: Food, medicine
+**Vine / Fiber Plant:**
+- Length: 20–30px
+- Spread: Climbing
+- Growth Cycle: 60 days
+- Edible Yield: None
+- Fiber Yield: Medium
+- Yield:
+- Snowvines: Hardy vines for fiber.
+- Coldflax: A fibrous plant adapted to the tundra.
+- Magic Affinity: ❄️ Frost • 🌱 Growth
+- Flexibility: 8
+- Regrowth: 30 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: -15°C to 10°C
+- Crafting: Rope, cloth
+* * *
+## 🌿 Steppe
+**Tree:**
+- Height: 48–72px
+- Density: Sparse
+- Bloom: Summer
+- Edible Yield: Low
+- Yield:
+- Windwood: Lightweight wood for crafting.
+- Grass Sap: Resin with herbal properties.
+- Dry Bark: Brittle bark for fuel.
+- Magic Affinity: 🌪️ Wind • 🔥 Heat
+- Hardness: 6
+- Regrowth: 100–140 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland–Highland
+- Temperature: 10–30°C
+- Crafting: Crafting wood, fuel, herbal medicine
+**Bush:**
+- Height: 12–20px
+- Density: High
+- Bloom: Late Spring
+- Edible Yield: Low
+- Yield:
+- Tart Berries: Sour berries used in cooking.
+- Season Pods: Seed pods with seasonal uses.
+- Knotted Twigs: Twigs for weaving.
+- Magic Affinity: 🌿 Renewal • ⚡ Energy
+- Hardness: 3
+- Regrowth: 50–80 days
+- Rarity: Common
+- Toxicity: Mild
+- Soil Moisture: Low
+- Elevation: Lowland–Highland
+- Temperature: 15–25°C
+- Crafting: Medicine, aromatic oils, rituals
+**Flower:**
+- Height: 16–32px
+- Density: Low
+- Bloom: Summer
+- Edible Yield: High
+- Yield:
+- Vital Blooms: Flowers with rejuvenating properties.
+- Sun Petals: Bright flowers for dyes.
+- Magic Affinity: ☀️ Vitality • 🍃 Growth
+- Hardness: 2
+- Regrowth: 40–60 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: 10–30°C
+- Crafting: Cooking oils, potions, dyes
+* * *
+## 🌿 Savanna
+**Tree:**
+- Height: 96–128px
+- Density: Sparse
+- Bloom: Summer
+- Edible Yield: Medium
+- Yield:
+- Heatwood: Durable wood for tools and shelter.
+- Golden Sap: Resin with magical properties.
+- Thorn Bark: Tough bark with defensive uses.
+- Magic Affinity: 🔥 Endurance • 💨 Winds
+- Hardness: 9
+- Regrowth: 180–240 days
+- Rarity: Uncommon
+- Toxicity: Mild
+- Soil Moisture: Moderate
+- Elevation: Lowland
+- Temperature: 25–40°C
+- Crafting: Wood for crafting, food
+**Bush:**
+- Height: 12–16px
+- Density: High
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Spiny Berries: Small berries with protective spines.
+- Season Pods: Seed pods with seasonal uses.
+- Low Shoots: Short shoots for food or fiber.
+- Magic Affinity: 🌀 Memory • 🌞 Growth
+- Hardness: 3
+- Regrowth: 90–120 days
+- Rarity: Common
+- Toxicity: Mild
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 25–40°C
+- Crafting: Herbal medicine, fibers
+**Flower:**
+- Height: 8–12px
+- Density: Moderate
+- Bloom: Spring
+- Edible Yield: Medium
+- Yield:
+- Vital Blooms: Flowers with energizing properties.
+- Summer Petals: Bright flowers for rituals.
+- Magic Affinity: 🌞 Vitality • 🛡️ Protection
+- Hardness: 1
+- Regrowth: 50–70 days
+- Rarity: Common
+- Toxicity: Mild
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 20–35°C
+- Crafting: Healing salves, decorative items
+* * *
+## 🌿 Polar Desert
+**Tree:**
+- Height: 48–80px
+- Density: Sparse
+- Bloom: Spring
+- Edible Yield: High
+- Yield:
+- Glacier Wood: Sparse, brittle wood for fire.
+- Clear Sap: Transparent resin with magical uses.
+- Frost Bark: Pale bark for insulation.
+- Magic Affinity: ❄️ Frost • 🛡️ Endurance
+- Hardness: 7
+- Regrowth: 120–150 days
+- Rarity: Uncommon
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Food, ropes, shelter materials
+**Bush:**
+- Height: 12–16px
+- Density: Medium
+- Bloom: Summer
+- Edible Yield: High
+- Yield:
+- Ice Berries: Cold-resistant berries.
+- Hard Pods: Tough seed pods for crafting.
+- Short Shoots: Low shoots for food or fiber.
+- Magic Affinity: 🌬️ Wind • ❄️ Frost
+- Hardness: 5
+- Regrowth: 80–120 days
+- Rarity: Common
+- Toxicity: Mild (spines)
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Food, medicinal potions, trade goods
+**Flower:**
+- Height: 8–12px
+- Density: Sparse
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Snow Petals: Tiny flowers for frost rituals.
+- Crystal Blooms: Rare flowers with magical energy.
+- Magic Affinity: ❄️ Frost • 🌌 Illusion
+- Hardness: 1
+- Regrowth: 30–60 days
+- Rarity: Rare
+- Toxicity: None
+- Soil Moisture: Very Low
+- Elevation: Lowland
+- Temperature: 25–40°C
+- Crafting: Herbal teas, medicinal potions
+**Vegetable:**
+- Height: 12–24px
+- Density: Medium
+- Growth Cycle: 60 days
+- Edible Yield: Root
+- Yield:
+- Frozen Root: Hardy tubers for survival.
+- Cold Greens: Bitter leafy vegetables.
+- Magic Affinity: ❄️ Frost • 🌱 Growth
+- Hardness: 4
+- Regrowth: Multiple Harvests
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Food, medicine
+**Vine / Fiber Plant:**
+- Length: 20–30px
+- Spread: Climbing
+- Growth Cycle: 60 days
+- Edible Yield: None
+- Fiber Yield: Medium
+- Yield:
+- Frost Vines: Resistant vines for fiber.
+- Iceflax: A fibrous plant for textiles.
+- Magic Affinity: ❄️ Frost • 🌱 Growth
+- Flexibility: 8
+- Regrowth: 30 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Rope, cloth
+* * *
+## 🌿 Desert
+**Tree:**
+- Height: 48–80px
+- Density: Sparse
+- Bloom: Spring
+- Edible Yield: High
+- Yield:
+- Sandwood: Lightweight wood for crafting.
+- Cactus Sap: Moisture-rich resin for survival.
+- Dry Bark: Brittle bark for fuel.
+- Magic Affinity: 🔥 Heat • 💨 Wind
+- Hardness: 7
+- Regrowth: 120–150 days
+- Rarity: Uncommon
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Food, ropes, shelter materials
+**Bush:**
+- Height: 12–16px
+- Density: Medium
+- Bloom: Summer
+- Edible Yield: High
+- Yield:
+- Spiny Pods: Protective seed pods.
+- Desert Berries: Small, tart berries for food.
+- Low Shoots: Short shoots for crafting.
+- Magic Affinity: 🌞 Vitality • 🌵 Resilience
+- Hardness: 5
+- Regrowth: 80–120 days
+- Rarity: Common
+- Toxicity: Mild (spines)
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Food, medicinal potions, trade goods
+**Flower:**
+- Height: 8–12px
+- Density: Sparse
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Heat Blooms: Flowers with energizing properties.
+- Dust Petals: Pale flowers for rituals.
+- Magic Affinity: 🌞 Vitality • 🔮 Focus
+- Hardness: 1
+- Regrowth: 30–60 days
+- Rarity: Rare
+- Toxicity: None
+- Soil Moisture: Very Low
+- Elevation: Lowland
+- Temperature: 25–40°C
+- Crafting: Herbal teas, medicinal potions
+**Vegetable:**
+- Height: 12–24px
+- Density: Medium
+- Growth Cycle: 60 days
+- Edible Yield: Root
+- Yield:
+- Cactus Flesh: Edible cactus pads.
+- Desert Root: Starchy tubers for sustenance.
+- Magic Affinity: 🔥 Heat • 🌵 Resilience
+- Hardness: 4
+- Regrowth: Multiple Harvests
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Food, medicine
+**Vine / Fiber Plant:**
+- Length: 20–30px
+- Spread: Climbing
+- Growth Cycle: 60 days
+- Edible Yield: None
+- Fiber Yield: Medium
+- Yield:
+- Dune Vines: Hardy vines for fiber.
+- Sandflax: Fibrous plants for textiles.
+- Magic Affinity: 🔥 Heat • 🌵 Resilience
+- Flexibility: 7
+- Regrowth: 30 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Low
+- Elevation: Lowland
+- Temperature: 30–50°C
+- Crafting: Rope, cloth
+* * *
+## 🌿 Swamp
+**Tree:**
+- Height: 64–96px
+- Density: Medium
+- Bloom: Spring
+- Edible Yield: Low
+- Yield:
+- Wetwood: Moist wood for crafting.
+- Bog Sap: Resin with preservative properties.
+- Moss Bark: Bark covered with moss.
+- Magic Affinity: 🌙 Divination • 💧 Water
+- Hardness: 7
+- Regrowth: 120–180 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Very Wet
+- Elevation: Lowland
+- Temperature: 10–25°C
+- Crafting: Baskets, water-ritual charms, medicine (salicin bark)
+**Bush:**
+- Height: 12–20px
+- Density: High
+- Bloom: Summer
+- Edible Yield: Medium
+- Yield:
+- Bogfruit: Moist berries for food.
+- Swamp Pods: Seed pods with medicinal uses.
+- Mire Shoots: Shoots for fiber or food.
+- Magic Affinity: 🌱 Growth • 🛡️ Shelter
+- Hardness: 2
+- Regrowth: 30–50 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Very Wet
+- Elevation: Lowland
+- Temperature: 10–25°C
+- Crafting: Fibers, food, padding materials
+**Flower:**
+- Height: 16–24px
+- Density: Low
+- Bloom: Summer
+- Edible Yield: Low
+- Yield:
+- Flow Blooms: Flowers with magical water energy.
+- Mire Petals: Rare flowers for rituals.
+- Magic Affinity: 👁️ Wisdom • 🌊 Flow
+- Hardness: 1
+- Regrowth: 40–60 days
+- Rarity: Uncommon
+- Toxicity: Mild
+- Soil Moisture: Wet
+- Elevation: Lowland
+- Temperature: 12–25°C
+- Crafting: Dyes, divination inks
+* * *
+## 🌿 Coral Reef
+**Structure:**
+- Height: 16–48px
+- Density: High
+- Growth: Year-Round
+- Edible Yield: None
+- Yield:
+- Reef Stone: Hard coral for crafting.
+- Sea Pods: Seed-like coral formations.
+- Magic Affinity: 🌀 Memory • 🌊 Flow
+- Hardness: 7
+- Regrowth: Slow (200–400 days)
+- Rarity: Common
+- Toxicity: None (some species sting)
+- Soil Moisture: Marine
+- Elevation: Shallow Sea
+- Temperature: 20–30°C
+- Crafting: Pigments, alchemical reagents, jewelry
+**Bush-Analogue:**
+- Height: 32–64px
+- Density: High
+- Bloom: Year-Round
+- Edible Yield: High
+- Yield:
+- Ocean Shoots: Edible sea plants.
+- Wave Grass: Fibrous seaweed for textiles.
+- Magic Affinity: 🌱 Renewal • 🏊 Agility
+- Hardness: 1
+- Regrowth: 20–40 days
+- Rarity: Common
+- Toxicity: None
+- Soil Moisture: Marine
+- Elevation: Shallow Sea
+- Temperature: 15–25°C
+- Crafting: Food, fibers, potion thickener
+**Flower-Analogue:**
+- Height: 8–16px
+- Density: Medium
+- Bloom: Year-Round
+- Edible Yield: None
+- Yield:
+- Pearl Blooms: Bright underwater flowers.
+- Tide Petals: Rare, glowing coral flowers.
+- Magic Affinity: 🌌 Illusion • 🌀 Charm
+- Hardness: 1
+- Regrowth: 60–90 days
+- Rarity: Rare
+- Toxicity: Mild sting
+- Soil Moisture: Marine
+- Elevation: Shallow Sea
+- Temperature: 20–30°C
+- Crafting: Illusion charms, ritual toxins
+# Drives (The Root Fires)
+Primal needs, ever-burning, ever-hungry.
+Hunger / Thirst
+Fatigue / Rest
+Safety / Pain
+Social / Bonding
+Curiosity / Stimulation
+Lust / Reproduction
+Each drive is a float (0–1). Low values cause satisfaction, high values demand action. Drives push on the emotional state axes.
+Example:
+Hunger → lowers Valence.
+Isolation → lowers Dominance, raises Arousal.
+## Emotions (The Flicker of the Moment)
+Use the PAD model (Valence, Arousal, Dominance), updated each tick:
+PAD floats range −1.0 to +1.0.
+Drives + Events shift them.
+Decay pulls them back to personality baseline.
+This makes emotions short-term spikes.
+## Mood (The Lingering Storm)
+Mood is the rolling average of emotions.
+Calculated as:
+mood = 0.8 *mood + 0.2* current_emotion
+Gives inertia: one sad day breeds more sadness tomorrow.
+Mood modulates how events are interpreted.
+## Personality (The Filter of Self)
+Defines baselines and biases.
+Optimism → baseline Valence
+Boldness → baseline Dominance
+Volatility → scales event intensity
+Resilience → controls emotional decay speed
+Thus: two agents in the same storm feel different rains.
+## Traits (The Long Carvings of Fate)
+|Age|Trait Group|
+|---|---|
+|Infant|Temperament|
+|Toddler|Temperament + Socialization|
+|Child| (Temperament→Emotional) + Socialization + Cognition|
+|Teenager| Emotional + (Socialization→Interaction) + Cognition + Identity|
+|Young Adult| Emotional + Interaction + (Cognition→Purpose) + Identity + Morals|
+|Adult| Emotional + Interaction + Purpose + (Identity→Perspective) + Morals|
+|Elder| Emotional + Interaction + (Purpose→Legacy) + Perspective + Morals|
+Each domain has 6 positive, 6 neutral and 6 negative traits. Neutral traits can become positive, neutral, or negative when evolving. Postive traits can become positive or neutral when evolving. Negative traits can become negative or neutral when evolving.
+Transition tables evolve traits at each stage.
+Emotional history applies weight when advancing to the next domain.
+This makes agents accumulate scars and glory over years.
+## Behavior (The Outward Mask)
+Behavior emerges from the alchemy above.
+Input: PAD + Mood + Drives
+Interpreted by Personality + Traits
+Output: choice of actions
+Example:
+High arousal + low valence + aggressive trait → attack.
+Same PAD + timid trait → flee.
+High valence + strong social drive → seek others, play.
+## Feedback Loops (The Circle of Becoming)
+Drives unsatisfied → negative PAD.
+PAD spikes repeated → drift mood.
+Mood sustained → shifts traits.
+Traits hardened → alter personality baselines.
+Personality bias → colors perception of drives and events.
+Thus, the system is not linear, but cyclical—agents spiral through growth, trauma, and transformation.
+Implementation Skeleton
+class DriveState:
+    def __init__(self):
+        self.hunger = 0.0
+        self.fatigue = 0.0
+        self.social = 0.0
+        self.safety = 0.0
+        self.curiosity = 0.0
+class EmotionState:
+    def __init__(self, valence=0.0, arousal=0.0, dominance=0.0):
+        self.valence = valence
+        self.arousal = arousal
+        self.dominance = dominance
+        self.mood = [0.0, 0.0, 0.0]
+    def update(self, dv, da, dd, baseline, decay=0.05):
+        # apply event + drive deltas
+        self.valence = max(-1, min(1, self.valence + dv + baseline[0]))
+        self.arousal = max(-1, min(1, self.arousal + da + baseline[1]))
+        self.dominance = max(-1, min(1, self.dominance + dd + baseline[2]))
+        # decay toward baseline
+        self.valence *= (1 - decay)
+        self.arousal *= (1 - decay)
+        self.dominance *= (1 - decay)
+        # mood drift
+        self.mood[0] = 0.8 * self.mood[0] + 0.2 * self.valence
+        self.mood[1] = 0.8 * self.mood[1] + 0.2 * self.arousal
+        self.mood[2] = 0.8 * self.mood[2] + 0.2 * self.dominance
+class Personality:
+    def __init__(self, optimism=0.0, boldness=0.0, volatility=0.0, resilience=0.05):
+        self.optimism = optimism
+        self.boldness = boldness
+        self.volatility = volatility
+        self.resilience = resilience
+class Trait:
+    def __init__(self, domain, state=0.0):
+        self.domain = domain
+        self.state = state
+This gives you a full scaffold—modular, expandable, and coherent.
+The Grand Unified Crafting Compendium
+🌲 Wood & Plant Family
+Gathered: Stick, Log, Twigs, Bark Strips, Fruit/Nut/Flower, Resin, Leaves, Saplings
+Stick
+    +Sharp Stone → Sharpened Stick (crude weapon)
+    +Resin → Crude Torch
+    +Cord → Crude Handle
+    +String → Bow Shaft
+    +Twist → Whip / Binding Strap
+Twigs / Bark Strips
+    +Twist → Fiber Bundle
+    +Resin → Herbal Poultice Base
+Log
+    +Axe → Split Log / Firewood
+    +Saw → Plank
+    +Fire → Charcoal
+    +Fiber → Rope Reinforced Beam
+Plank
+    +Carving Tool → Handle / Pole / Board
+    +Cord / Nails → Furniture, Shield, Chest
+    +Resin + Fire → Waterproofed Plank (Boat Frame)
+    +Metal + Oil → Mechanized Door / Trap Components
+Resin / Sap
+    +Fire → Pitch (adhesive / sealant)
+    +Stick → Torch Fuel
+    +Plank / Cloth → Waterproofing
+    +Oil → Long-Burning Lamp / Torch Enhancer
+    +Fiber → Resin-Bound Rope
+    Leaves / Flowers / Fruits / Nuts
+    +Twist → Herbal Cord / Dye
+    +Oil → Medicinal Poultice / Lamp Oil
+    +Clay → Natural Dye Pottery
+Saplings
+    +Plant → Regrowable Resource / Hedge / Decorative Tree
+Fiber & Cord Path
+    Plant Fiber + Hand / Twist → Twine
+    Twine + Twist → Cord
+    Braid Cord → Rope
+🪨 Stone & Toolcraft
+Gathered: Loose Stone, Rock Node
+Loose Stone
+    +Hand → Throwing Stone (crude weapon)
+    +Knapping → Sharp Stone
+    +Fiber → Sling Ammo
+Sharp Stone
+    +Stick → Crude Knife
+    +Cord + Stick → Crude Saw
+    +Stick → Stone Head (Axe / Hammer / Pick)
+Rock
+    +Hammer → Stone Shards
+    +Large Rock → Crude Anvil
+    +Fire + Sand → Glass Shards
+Bridging Tools
+    Stone Head + Cord + Stick → Reinforced Tool Handle
+    Chisel (Stone + Handle) → Carving / Joinery
+    Charcoal + Rock → Furnace Core (stone furnace lining)
+    Smooth Stone (Grinding Stone + Loose Stone) → Better Tool Handles / Decorative Stonework
+⛏️ Ore & Metal
+Gathered: Raw Ore (Rock + Pickaxe)
+Raw Ore
+    +Furnace → Metal Ingot
+Metal Ingot
+    +Hammer + Anvil → Nails / Blades / Frames / Hinges
+    +Saw Forge → Metal Saw Blade
+    +Knife Forge → Carving Tool
+    +Blade Forge → Forged Weapon Head
+    +Slag / Dust → Primitive Ornaments / Explosives
+Metal Products
+    Forged Blade + Handle → Sword / Dagger
+    Metal Head + Handle → Axe / Pick / Hammer
+    Frame + Oil + Cloth → Lantern
+    Ingot Block → Metal Anvil
+    Nail + Frame → Reinforced Door / Trap
+Tool Components
+    Handles: Stick + Cord → Tool Handle (upgradeable)
+    Frames: Wood / Metal + Nails → Structural Component
+    Mechanized Devices: Metal Frame + Oil + Moving Parts → Lift / Trap / Lantern
+🧱 Clay & Earth
+Gathered: Clay Lump (Riverbank / Dig)
+Clay Lump
+    +Hand → Clay Ball / Crude Shape
+    +Kiln → Pottery / Brick / Crucible
+    +Fiber → Reinforced Clay Wall / Mudbrick
+Pottery
+    +Water → Storage Vessel
+    +Oil → Oil Lamp
+    +Seeds → Planter Pot
+    +Charcoal + Fire → Kiln-Enhanced Ceramic (Heat Resistant / Durable)
+Brick
+    +Mortar (Clay + Sand + Water) → Wall / Furnace Body
+    +Metal Frame → Chimney / Furnace Stack
+Alchemical / Magical Vessels
+    Clay + Fire + Charcoal → Alchemical Pot / Magical Vessel
+🌿 Fiber & Cloth
+Gathered: Plant Fiber, Vines, Flax, Hemp, Nettle
+Fiber Bundle
+    +Hand → String
+    +Twist Again → Cord
+    +Braid Cord → Rope
+String
+    +Bow Shaft → Bowstring
+    +Cloth → Stitching
+    +Stick → Fishing Line
+Cord
+    +Stick → Crude Handle Binding
+    +Plank → Joinery
+    +Oil → Sling / Primitive Projectile Launcher
+Cloth
+    +Torch → Refined Torch Wrap
+    +Oil → Oil Lamp Wick
+    +Wearables → Clothing / Bandages
+    +Dye (Leaves / Flowers / Fruits) → Colored Garments / Banners
+🔥 Fire & Fuel
+Gathered: Sticks, Resin, Charcoal, Oil
+Sticks + Stones → Temporary Campfire
+Logs + Stones → Sturdy Campfire (Long Burn)
+Campfire
+    +Clay → Primitive Oven
+Stick + Resin → Crude Torch
+Refined Handle + Cloth + Resin → Refined Torch
+Torch
+    +Oil → Long-Burning / Brighter Torch
+    +Metal Frame + Oil + Wick → Lantern
+    +Resin + Oil + Charcoal → Alchemical Fire Torch (long-lasting / magical variants)
+Furnace / Forge
+    +Clay + Stone + Fire → Furnace (Ore Smelting)
+    +Furnace + Charcoal → Forge
+    +Metal → Smeltery / Advanced Forge
+🏚️ Structures & Utilities
+Logs + Cord → Hut Frame
+Planks + Nails → Cabin / Chest / Table
+Bricks + Mortar → House / Furnace / Kiln
+Planks + Resin → Boat Frame
+Metal Frame + Glass → Windows / Lanterns
+Rope + Pulley (Stick / Stone / Fiber) → Lift Mechanism
+Bricks + Metal Frame → Chimney / Furnace Stack
+Frames + Oil + Moving Parts → Mechanized Devices(Carts)
+🧵 Loom
+Gathered: Plant Fiber, Vines, Flax, Hemp, Nettle, Snowflax, Silkgrass, Lianas
+Purpose: Weaving fibers into cloth, cords, and magical fabrics.
+Recipes:
+Fiber Bundle + Loom → Cloth
+String + Loom → Twisted Cord / Reinforced String
+Fiber + Resin → Resin-Bound Cloth (fire / magical resistant)
+Special: Dream Blooms / Radiant Blooms + Cloth → Magical Garments (Insight / Beauty boost)
+Jungle Greens / Snow Vines + Loom → Patterned Cloth (regional camouflage)
+Upgrades:
+Loom + Oil → Smooth Loom (faster weaving)
+Loom + Fire → Heated Loom (durable cloth)
+🔮 Altar
+Gathered: Flowers, Resin, Petals, Magical Plants, Charcoal, Crystal Components
+Purpose: Magical crafting, potion brewing, enchanting, rituals
+Recipes:
+Clay Alchemical Pot + Altar → Magical Potion (Healing, Insight, Frost, Fire, etc.)
+Resin + Oil + Altar → Alchemical Fire / Illuminated Torch
+Velvet Petals / Dream Blooms + Altar → Elixirs of Calm / Insight
+Amberfruit + Altar → Energy Draught / Stimulant Potion
+Pearl Blooms / Tide Petals + Altar → Illusion / Charm Items
+Rare Crystals + Altar → Enchanted Trinkets / Magical Components
+Upgrades:
+Altar + Metal Frame → Mechanized Altar (faster crafting / enhanced magical potency)
+Altar + Fire → Heated Ritual Table (potions with better shelf-life)
+⚱️ Mortar & Pestle
+Gathered: Stones, Herbals, Roots, Berries, Leaves
+Purpose: Grinding ingredients for potions, dyes, and powders
+Recipes:
+Herbs / Flowers + Pestle → Ground Herbs / Powder
+Roots + Pestle → Medicinal Paste / Dye Base
+Resin + Pestle → Sticky Powder / Adhesive Component
+Frozen Berries / Snow Berries + Pestle → Preserves / Potion Ingredient
+Vital Blooms + Pestle → Rejuvenation Powder / Cooking Oil Enhancer
+Upgrades:
+Mortar + Fire → Heated Mortar (extracts stronger magical essences)
+Mortar + Loom → Herb-Infused Fiber (cloth with magical properties)
+🛠️ Crafting Table
+Gathered: Planks, Nails, Cord, Frames, Tools
+Purpose: Central station for combining raw materials into tools, furniture, weapons, clothing, and simple magical items
+Recipes:
+Planks + Nails → Furniture / Chest / Table / Door
+Stick + Cord + Table → Tool Handle / Weapon Shaft
+Fiber + Table → Twine / Cord / Rope
+Plank + Resin + Table → Boat Frame / Waterproof Containers
+Clay + Charcoal + Table → Pottery / Alchemical Pot
+Metal Head + Handle + Table → Weapon / Tool Assembly
+Cloth + Dye + Table → Garments / Banners
+Upgrades:
+Table + Oil → Smooth Work Surface (faster crafting)
+Table + Metal Frame → Reinforced Workbench (allows larger / more complex items)
+Table + Loom / Mortar → Hybrid Station (craft combined textile/magical items)
+🕯️ Cross-Family Synergies & Philosophy
+Primitive / Crude Path: Hand → Stone → Stick → Fire → Survival, quick but fragile
+Refined / Artisan Path: Tool → Plank → Forge → Joinery → Durable & complex
+Advanced / Magical Path: Fiber + Resin + Oil → Composite Tools / Weapons; Clay + Fire + Charcoal → Alchemical Pot / Magical Vessel; Metal + Frame + Oil → Mechanized / Magical Devices
+Interconnected Families: Every branch feeds another—wood binds metal, fire tempers clay, fibers tie structure, resin preserves essence
+Fiber + Resin + Oil → Composite Tools / Weapons
+Clay + Fire + Charcoal + Altar → Magical Vessel / Potion Station
+Metal + Frame + Oil → Mechanized / Magical Devices
+Loom + Magical Flowers → Enchanted Cloth / Garments
+Mortar & Pestle + Herbs → Powdered Ingredients → Potions / Dyes
+Integration Philosophy:
+Every station now interacts:
+Loom feeds cloth to Crafting Table and Altar
+Mortar feeds Altar and Crafting Table
+Crafting Table acts as central node for non-forge assemblies
+Altar transforms materials into magical, enchanted, or ritualistic outputs
+flowchart TD
+A[Professions]
+s
+%% SURVIVALIST
+subgraph Survivalist
+B[Wayfinder]
+B0[Wilding]
+B0 --> BA0[Tracker]
+BA0 --> BA1[Trapper]
+BA1 --> BA2[Hunter]
+BA2 --> BA3[Beastmaster]
+BA3 --> BA4[MasterHunter]
+BA4 --> B
+B0 --> BB0[Scavenger]
+BB0 --> BB1[Forager]
+BB1 --> BB2[Gatherer]
+BB2 --> BB3[Harvester]
+BB3 --> BB4[Provisioner]
+BB4 --> BB5[SupplyMaster]
+BB5 --> B
+B0 --> BC0[Firestarter]
+BC0 --> BC1[Flamekeeper]
+BC1 --> BC2[Emberfeeder]
+BC2 --> BC3[Pyromancer]
+BC3 --> BC4[Firewarden]
+BC4 --> BC5[Infernomaster]
+BC5 --> B
+end
+%% ENFORCER
+subgraph Enforcer
+C[Provost]
+C0[Wardkin]
+C0 --> C1[Recruit]
+C1 --> C2[Militiaman]
+C2 --> CB0[Cadet]
+CB0 --> CB1[Swordsman]
+CB1 --> CB2[Knight]
+CB2 --> CB3[Champion]
+CB3 --> CB4[Swordmaster]
+CB4 --> C
+C2 --> CC0[Squire]
+CC0 --> CC1[Shieldbearer]
+CC1 --> CC2[Defender]
+CC2 --> CC3[Guardian]
+CC3 --> CC4[Shieldlord]
+CC4 --> C
+C2 --> CD0[Trainee]
+CD0 --> CD1[Fighter]
+CD1 --> CD2[Brawler]
+CD2 --> CD3[Duelist]
+CD3 --> CD4[Warrior]
+CD4 --> C
+C1 --> CE0[Seeker]
+CE0 --> CE1[Inquisitor]
+CE1 --> CE2[Enforcer]
+CE2 --> CE3[Constable]
+CE3 --> CE4[Justiciar]
+CE4 --> C
+CE0 --> CF0[Tribunal]
+CF0 --> CF1[Adjudicator]
+CF1 --> CF2[Magistrate]
+CF2 --> CF3[Governor]
+CF3 --> C
+C1 --> CG0[Lookout]
+CG0 --> CG1[Sentry]
+CG1 --> CG2[Guard]
+CG2 --> CG3[Captain]
+CG3 --> CG4[Warden]
+CG4 --> C
+CG0 --> CH0[Arrowkin]
+CH0 --> CH1[Archer]
+CH1 --> CH2[Marksman]
+CH2 --> CH3[Hawkeye]
+CH3 --> CH4[Bowmaster]
+CH4 --> C
+end
+%% CARETAKER
+subgraph Caretaker
+D[Heartsquire]
+D0[Hearthling]
+D0 --> D1[Attendant]
+D1 --> DA0[Confidant]
+DA0 --> DA1[Guide]
+DA1 --> DA2[Counselor]
+DA2 --> DA3[Sage]
+DA3 --> D
+D0 --> DB0[Homemaker]
+DB0 --> DB1[Steward]
+DB1 --> DB2[Manager]
+DB2 --> DB3[Overseer]
+DB3 --> DB4[Patron]
+DB4 --> DB5[Arbiter]
+DB5 --> D
+D1 --> DC0[Wardling]
+DC0 --> DC1[Guardian]
+DC1 --> DC2[Curator]
+DC2 --> DC3[Overseer]
+DC3 --> D
+end
+%% EXPLORER
+subgraph Explorer
+E0[Wayfarer]
+E[Pathwarden]
+E0 --> EA0[Seeker]
+EA0 --> EA1[Ranger]
+EA1 --> EA2[Pathfinder]
+EA2 --> EA3[Trailblazer]
+EA3 --> E
+E0 --> EB0[Guide]
+EB0 --> EB1[CaravanLeader]
+EB1 --> EB2[ScoutCaptain]
+EB2 --> E
+E0 --> EC0[Mapmaker]
+EC0 --> EC1[Surveyor]
+EC1 --> EC2[Cartographer]
+EC2 --> E
+end
+%% MAGE
+subgraph Mage
+F0[Charmling]
+F0 --> FA0[Apprentice]
+FA0 --> FA1[Adept]
+
+FA1 --> FB0[Diviner]
+FB0 --> FB1[Seer]
+FB1 --> FB2[Archmage]
+FA1 --> FC0[Enchanter]
+FC0 --> FC1[Artificer]
+FC1 --> FC2[Archmage]
+FA1 --> FD0[Spellcaster]
+FD0 --> FD1[Elementalist]
+FD1 --> FD2[Archmage]
+end
+%% MERCHANT
+subgraph Merchant
+G[Guildmaster]
+G0[Barterkin]
+G0 --> GA0[Vendor]
+GA0 --> GA1[Trader]
+GA1 --> GA2[Merchant]
+GA2 --> GA3[Factor]
+GA3 --> G
+G0 --> GB0[Diplomat]
+GB0 --> GB1[Envoy]
+GB1 --> GB2[Ambassador]
+GB2 --> GB3[Syndic]
+GB3 --> G
+G0 --> GC0[Currier]
+GC0 --> GC1[Runner]
+GC1 --> GC2[Postman]
+GC2 --> GC3[CourierMaster]
+GC3 --> G
+end
+%% FARMER
+subgraph Farmer
+H0[Seedling]
+H[Overseer]
+H0 --> HA0[Planter]
+HA0 --> HA1[Sower]
+HA1 --> HA2[Agronomist]
+HA2 --> HA3[FarmsteadMaster]
+HA3 --> H
+H0 --> HB0[Herder]
+HB0 --> HB1[Shepherd]
+HB1 --> HB2[Rancher]
+HB2 --> HB3[LivestockMaster]
+HB3 --> H
+H0 --> HC0[Fisher]
+HC0 --> HC1[Netsman]
+HC1 --> HC2[Fishermaster]
+HC2 --> HC3[Harbormaster]
+HC3 --> H
+end
+%% ARTISAN
+subgraph Artisan
+subgraph Metalcraft
+I0[Forgehand]
+I0 --> IA0[Smelter]
+IA0 --> IA1[Forger]
+IA1 --> IA2[Smith]
+IA2 --> IA3[Blacksmith]
+IA2 --> IC0[Whitesmith]
+IA3 --> IA4[Artificer]
+IC0 --> IC1[Gilder]
+IA4 --> IM[Mastersmith]
+IC1 --> IM
+end
+subgraph Fabriccraft
+N0[Stitcher]
+N0 --> NA0[Tailor]
+NA0 --> NA1[Seamster]
+NA1 --> NA2[Clothier]
+NA2 --> NA3[Outfitter]
+NA3 --> NF[Fabricmaster]
+N0 --> NB0[Tanner]
+NB0 --> NB1[Leatherworker]
+NB1 --> NB2[Currier]
+NB2 --> NF
+end
+subgraph Woodcraft
+O0[Hewn]
+O0 --> OA0[Carver]
+OA0 --> OA1[Joiner]
+OA1 --> OA2[Woodworker]
+OA2 --> OW[Woodmaster]
+O0 --> OB0[Wheelwright]
+OB0 --> OB1[Cartwright]
+OB1 --> OB2[Wainwright]
+OB2 --> OB3[Wagonmaster]
+OB3 --> OW
+end
+end
+%% SCHOLAR
+subgraph Scholar
+J[GrandSage]
+J0[Inkling]
+J0 --> JA0[Researcher]
+JA0 --> JA1[Academic]
+JA1 --> JA2[Scholar]
+JA2 --> JA3[Councilor]
+JA3 --> JA4[Prefect]
+JA4 --> J
+J0 --> JB0[Scribe]
+JB0 --> JB1[Librarian]
+JB1 --> JB2[Curator]
+JB2 --> J
+J0 --> JC0[Tutor]
+JC0 --> JC1[Mentor]
+JC1 --> JC2[Instructor]
+JC2 --> J
+end
+%% CRIMINAL
+subgraph Criminal
+K[Shadowlord]
+K0[Guildling]
+K0 --> KA0[Pickpocket]
+KA0 --> KA1[Infiltrator]
+KA1 --> KA2[Thief]
+KA2 --> KA3[Plotter]
+KA3 --> KA4[Mastermind]
+KA4 --> K
+K0 --> KB0[Thug]
+KB0 --> KB1[Fighter]
+KB1 --> KB2[Enforcer]
+KB2 --> KB3[Crimeboss]
+KB3 --> K
+end
+%% HEALER
+subgraph Healer
+L[Highhealer]
+L0[Lifeward]
+L0 --> LA0[Apprentice]
+LA0 --> LA1[Healer]
+LA1 --> LA2[Physician]
+LA2 --> LA3[Surgeon]
+LA3 --> L
+L0 --> LB0[Herbalist]
+LB0 --> LB1[Apothecary]
+LB1 --> LB2[Masterherbalist]
+LB2 --> L
+L0 --> LC0[Caregiver]
+LC0 --> LC1[Fieldhealer]
+LC1 --> LC2[Highmedic]
+LC2 --> L
+end
+%% SPIRITUAL
+subgraph Spiritual
+M[Highcleric]
+M0[Neophyte]
+M0 --> MA0[Acolyte]
+MA0 --> MA1[Ritualist]
+MA1 --> MA2[Priest]
+MA2 --> M
+M0 --> MB0[Meditant]
+MB0 --> MB1[Seeker]
+MB1 --> MB2[Enlightened]
+MB2 --> MB3[Sagemaster]
+MB3 --> M
+M0 --> MC0[Visionary]
+MC0 --> MC1[Prophet]
+MC1 --> MC2[Oracle]
+MC2 --> MC3[Hierarch]
+MC3 --> M
+end
+A ~~~ Spiritual
+A ~~~ Healer
+A ~~~ Criminal
+A ~~~ Scholar
+A ~~~ Artisan
+A ~~~ Farmer
+A ~~~ Merchant
+A ~~~ Mage
+A ~~~ Explorer
+A ~~~ Caretaker
+A ~~~ Enforcer
+A ~~~ Survivalist
+Simulation Blueprint: Holes Filled
+1. Procedural World Generation
+Tectonic Plates
+    - Represent plates as polygons with velocity vectors.
+    - Each plate has:
+```python
+class Plate:
+    id: int
+    polygon: Polygon
+    velocity: Vector2D
+    type: str  # 'continental' or 'oceanic'
+```
+- Update collisions each tick:
+    - Collision type = subduction (oceanic under continental), ridge (diverging), or transform.
+    - Elevation update formula (simplified):
+```python
+new_elevation = current_elevation + plate_collision_intensity * height_factor
+```
+- Randomly generate 2–8 plates per continent at world generation.
+Elevation & Temperature
+    - Elevation: Perlin noise + tectonics.
+    - Temperature:
+```python
+temp = base_latitude_temp - elevation * lapse_rate + seasonal_variation
+```
+    - Seasonal variation:
+```python
+seasonal_variation = sin(2 * pi * (day_of_year / days_in_year)) * amplitude
+```
+    - Ice caps: Polar latitude > 60°, temperature < 0°C → ice. Ice melts/fills rivers based on temperature.
+Rivers & Water Flow
+    - Use a simple downhill flow algorithm:
+```python
+for tile in map:
+    next_tile = min(neighbors(tile), key=lambda t: t.elevation)
+    tile.flow_to = next_tile
+```
+    - Flow volume proportional to rainfall + upstream contributions.
+    - Optional: erosion modifies elevation slightly each tick.
+Biome Placement
+    - Rules engine:
+```python
+for tile in map:
+    potential_biomes = [b for b in BIOMES if b.temp_range.includes(tile.temp) and b.precip_range.includes(tile.precip)]
+    tile.biome = resolve_conflict(potential_biomes)
+```
+    - Conflict resolution: pick most common neighboring biome or weighted by temperature proximity.
+    - Coastal vs inland: check adjacency to water.
+2. Agent Mechanics
+DNA → Traits
+    - DNA affects:
+        - Physical: height, build, limb length, tail length.
+        - Visual: skin, hair, eye color.
+        - Performance: strength, stamina, speed, perception.
+    - Lifespan: base longevity + modifiers.
+```python
+class DNA:
+    height: float
+    build: float
+    tail_length: float
+    skin_color: RGB
+    hair_color: RGB
+    eye_color: RGB
+    strength: float
+    speed: float
+    stamina: float
+```
+Perception
+    - Raycasting / FOV cone per agent.
+    - Vision reduced by darkness, fog, obstacles.
+    - Example pseudo-code:
+```python
+def perceive(agent):
+    visible_tiles = fov(agent.position, agent.view_angle, agent.view_distance)
+    return [tile for tile in visible_tiles if not tile.obstructed]
+```
+Emotions & Needs
+    - Needs decay per tick:
+```python
+hunger -= base_rate * activity_multiplier * environment_stress
+```
+    - Stress rises under extreme temperature, hunger, social conflict.
+    - Emotional state influences decision-making.
+Skills & Professions
+    - Skills gain XP per action:
+```python
+skill.xp += task.difficulty * efficiency_modifier
+if skill.xp >= skill.next_level_xp:
+    skill.level_up()
+```
+    - Professions determine which tasks agents prioritize.
+3. Crafting System
+    - Recipes allow substitutions, success probabilistic:
+```python
+def craft(agent, recipe, materials):
+    success_chance = base_success
+    for material in materials:
+        if material.matches(recipe.required_material):
+            success_chance += bonus
+        else:
+            success_chance -= penalty
+    return random() < success_chance
+```
+    - Item decay:
+```python
+item.durability -= decay_rate_per_tick
+if item.durability <= 0:
+    item.break()
+```
+4. Simulation Mechanics
+    - Tick system:
+        - 1 tick = 1 second real time.
+        - Convert to game time (minutes, hours, day/night).
+    - Environmental disasters:
+        - Flood: triggered by rainfall > threshold. Spread to lower-elevation tiles each tick.
+        - Wildfire: triggered by dry biome + lightning or fire source. Spread to neighboring flammable tiles.
+    - Day/night affects agents’ behavior, temperature, visibility.
+5. Sprite & Visualization Integration
+    - Agent sprite skeleton:
+        - Head, torso, limbs, optional tail.
+        - Pivot points determined by DNA and pose.
+    - Facial features map from DNA:
+        - Eye size, iris color, lid coverage.
+        - Nose width, length.
+        - Lip fullness.
+    - Z-order: torso > arms > head accessories > overlay effects.
+6. Web / Frontend Integration
+    - Backend Python simulates everything.
+    - Frontend TypeScript receives:
+```typescript
+{
+  "world_state": { "tiles": [...], "agents": [...] },
+  "events": [...]
+}
+```
+    - Use WebSockets for real-time updates.
+    - For physics, either:
+        - Server-side Python calculation → send results.
+        - Client-side Planck.js → sync positions with backend state.
+7. Performance Optimization
+    - Only simulate agents and tiles within active viewport at full detail.
+    - Use chunking:
+```python
+chunk_size = 32x32 tiles
+simulate_chunk(chunk) if visible or near active agents
+```
+    - LOD for sprites: distant agents rendered as smaller or simplified sprites.
+    - Batch render tiles and effects.
+8. Data & Configuration Validation
+    - Use schemas (YAML + pydantic):
+```python
+class BiomeSchema(BaseModel):
+    name: str
+    temp_range: Tuple[float,float]
+    precipitation_range: Tuple[float,float]
+```
+    - Detect inconsistencies at world generation: overlapping biome ranges, missing recipes, invalid item IDs.
+🜂 Core Agent Stats (Physical & Mystical Attributes)
+Stat	Description
+Vitality	Overall health, stamina, and resilience to physical injury. Influences HP and recovery rates.
+Endurance	Resistance to exhaustion, hunger, thirst, environmental extremes. Affects travel time & labor.
+Strength	Physical power for lifting, carrying, melee combat, and construction tasks.
+Agility	Dexterity, balance, and reflexes. Affects accuracy, dodging, tool usage, and stealth.
+Perception	Sensory acuity (sight, smell, hearing). Boosts espial range, tracking, foraging, and scouting.
+Willpower	Mental fortitude. Governs pain tolerance, mana control, resisting fear, and stress.
+Charisma	Social magnetism. Affects persuasion, morale influence, leadership, and trade interactions.
+Wisdom	Instinct, insight, and memory. Improves decision-making and teaching.
+Arcana	Magical sensitivity and potency. Governs rituals, spellcraft, and enchanted crafting.
+(All are modulated by the agent’s DNA, age stage, and experience.)
+🜂 Core Skills (Functional Capabilities)
+Grouped into domains for modular expansion:
+Survival & Gathering
+Foraging (plants, fungi, insects)
+Hunting (tracking, ambush, ranged/melee kills)
+Fishing
+Trapping
+Navigation (wayfinding, map reading)
+Sheltercraft (building quick structures)
+Crafting & Industry
+Toolmaking (primitive to advanced)
+Weaving & Textiles
+Smithing / Metallurgy
+Carpentry
+Stoneworking
+Alchemy & Brewing
+Runecrafting / Enchantment
+Construction & Engineering
+Social & Cultural
+Teaching / Mentoring
+Leadership
+Bargaining / Trade
+Performance / Storytelling
+Healing / Herbalism
+Animal Handling
+Combat & Tactics
+Melee Combat (weapon proficiency by type)
+Archery / Throwing
+Shield Use / Parrying
+Tactics / Formation
+Ambush / Guerrilla Warfare
+Knowledge & Mysticism
+Lore (Flora, Fauna, Minerals)
+Divination / Omen Reading
+Ritual Practice
+Mana Channeling
+Astronomy / Navigation by Stars
+(Skills improve with practice, teaching, and observation — some degrade if neglected.)
+🜂 Profession Domains (Social Structures)
+These are broad “guild” categories to keep professions clean but expandable:
+Domain	Examples of Roles
+Survivalists	Hunter, Forager, Fisher, Tracker, Guide, Pathfinder
+Craftsmen	Smith, Carpenter, Mason, Potter, Weaver, Leatherworker, Enchanter
+Domestic	Cook, Caretaker, Child-Minder, Medic, Herbalist
+Scholars	Teacher (Combat, Lore, Crafting), Scribe, Alchemist, Ritualist, Astronomer
+Artisans	Painter, Musician, Performer, Storyteller
+Laborers	Farmer, Herdsman, Miner, Gatherer, Builder
+Protectors	Warrior, Scout, Guard, Watcher, Beastmaster
+Leaders	Clan Head, Coordinator, Negotiator, Strategist
+Mystics	Shaman, Seer, Diviner, Binder, Ritual Keeper (but not ascension-tier powers as you decreed)
+(Children can apprentice into domains; domains influence which skills are trained fastest.)
+🜂 Hidden but Crucial Systems to Add
+Traits & Temperaments: Permanent quirks (e.g., “Hot-Tempered,” “Patient,” “Nocturnal”) that influence AI decisions.
+Reputation & Renown: How agents and clans are perceived by others (affects trade, alliances, and intimidation).
+Memory & Learning Strength: Already implied by reliquary.py, but can include “forgetting” or “bias” over time.
+Tool Familiarity: Agents prefer tools they’ve used before (affects efficiency).
+Injuries & Conditions: Broken bones, infections, frostbite, burns — with treatment mechanics tied to professions.
+Cultural Knowledge: Regional customs or taboo knowledge that grants special dialogue or ritual options.
+🜂 File Placement Suggestions (based on your current structure)
+Stats definitions → source/components/agent/cognis.py (or a new source/components/agent/aspects.py)
+Skills & Professions → source/components/agent/callings.py (already “social roles”)
+Traits/Temperaments → new file source/components/agent/temperament.py
+Reputation & Renown → source/systems/toil.py (or new system source/systems/esteem.py)
+Injuries & Conditions → source/components/agent/corpus.py (physical state)
+Cultural Knowledge → source/components/agent/cognis.py (mental state)
+Skills -> Stats -> Professions
+| **Skill**             | **Primary Stat(s)**           | **Linked Profession Domain** |
+| --------------------- | ----------------------------- | ---------------------------- |
+| Foraging              | Perception, Endurance         | Survivalists                 |
+| Hunting               | Agility, Strength, Perception | Survivalists                 |
+| Fishing               | Perception, Agility           | Survivalists                 |
+| Toolmaking            | Dexterity, Wisdom, Willpower  | Craftsmen                    |
+| Smithing / Metallurgy | Strength, Dexterity, Arcana   | Craftsmen                    |
+| Carpentry             | Strength, Dexterity, Wisdom   | Craftsmen                    |
+| Alchemy / Brewing     | Arcana, Wisdom, Perception    | Scholars / Mystics           |
+| Leadership            | Charisma, Wisdom              | Leaders                      |
+| Teaching              | Wisdom, Charisma              | Scholars                     |
+| Melee Combat          | Strength, Agility             | Protectors                   |
+| Archery               | Agility, Perception           | Protectors                   |
+| Ritual Practice       | Arcana, Willpower             | Mystics                      |
+| Animal Handling       | Wisdom, Charisma              | Survivalists / Protectors    |
+| Healing / Herbalism   | Wisdom, Perception, Willpower | Domestic / Scholars          |
+
+## **A. Additions & Refinements**
+### **1. Core Gameplay**
+- **Reincarnation & Legacy:**
+  - Players control a single agent per life, with permadeath.
+  - **Inherited DNA, traits, and skills** from parents (and past lives if mastered).
+  - **Legacy system:** Descendants, built structures, and reputations persist.
+  - **Memory:** Vague goals or bonuses from past lives.
+- **Family & Lineage:**
+  - Agents have parents, children, and extended family.
+  - Traits and stats are passed down genetically.
+  - Players reincarnate into a new random character that happens to be born at the same or similar time of death.
+### **2. Agent Depth**
+- **DNA & Traits:**
+  - Physical appearance and base stats inherited from parents.
+  - Random mutations or environmental influences.
+  - Traits affect behavior and interactions.
+- **Skills & Knowledge:**
+  - Reincarnation bonuses for mastered skills in past lives.
+  - Teaching actions boost inherited skills.
+- **Needs & Emotions:**
+  - Expanded hidden needs (temperature, sanity, stress).
+  - Emotional and mood systems (PAD model).
+  - Personality baselines and trait-driven behavior.
+### **3. World & Simulation**
+- **Persistent World:**
+  - The world continues to evolve between player lives.
+  - Descendants and structures remain, creating a living history.
+- **Dynamic Events:**
+  - Random encounters, disasters, and opportunities.
+  - Procedural storytelling based on agent actions.
+- **Biome & Resource Inheritance:**
+  - Starting location affects available resources and challenges.
+  - Cultural knowledge and regional customs.
+### **4. UI/UX**
+- **Reincarnation Screen:**
+  - Life recap (achievements, descendants, legacy).
+  - Preview of new agent’s inherited traits/skills.
+- **Family Tree:**
+  - Visualize lineage, inherited traits, and legacy.
+  - Track descendants and their achievements.
+- **Mobile Adaptations:**
+  - Touch controls, simplified UI, notifications for legacy events.
+### **5. Technical Systems**
+- **Backend (Python):**
+  - Agent inheritance logic (DNA, traits, stats).
+  - Legacy and memory systems.
+  - WebSocket API for real-time updates.
+- **Frontend (TypeScript):**
+  - Reincarnation and family tree UI.
+  - Shared core logic for web and mobile.
+  - Adaptive controls for both platforms.
+---
+
+### **2. Backend (Python)**
+#### **Key Classes**
+- **`DNA`:** Handles inheritance of physical traits and base stats.
+- **`Trait`:** Modifies agent behavior and stats.
+- **`Agent`:** Core class with needs, skills, relationships, and legacy.
+- **`FamilyTree`:** Tracks lineage, inherited traits, and legacy.
+- **`World`:** Manages agents, legacy, and reincarnation.
+#### **Inheritance Logic**
+```python
+class Agent:
+    def __init__(self, parent1=None, parent2=None, past_life=None):
+        self.dna = DNA(parent1, parent2)
+        self.traits = self._inherit_traits(parent1, parent2)
+        self.stats = self._inherit_stats(parent1, parent2, past_life)
+        self.memory = self._inherit_memory(past_life)
+        self.needs = Needs()
+        self.relationships = Relationships()
+    def die(self):
+        # Calculate legacy, update family tree, trigger reincarnation
+        pass
+```
+#### **WebSocket API**
+```python
+# server.py (FastAPI)
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    while True:
+        data = await websocket.receive_text()
+        # Update simulation, send world/agent state
+        await websocket.send_json({"world": world.to_dict(), "agent": agent.to_dict()})
+```
+---
+### **3. Frontend (TypeScript)**
+#### **Shared Core Logic**
+- **`Agent`, `DNA`, `Trait`, `Skill`:** Mirror backend classes for UI logic.
+- **`WorldRenderer`:** Renders tiles, agents, and effects (PixiJS/Phaser).
+#### **Web Simulation**
+- **`SimulationView`:** Connects to WebSocket, renders world/agents.
+#### **Mobile Game**
+- **`MobileView`:** Touch controls, simplified UI, notifications.
+- **`FamilyTreeScreen`:** Visualizes lineage and legacy.
+- **`ReincarnationScreen`:** Shows life recap.
+#### **Example: Reincarnation UI**
+```typescript
+// ReincarnationScreen.tsx
+interface ReincarnationScreenProps {
+  pastLife: Agent;
+  newAgent: Agent;
+  onStartNewLife: (location: string) => void;
+}
+export const ReincarnationScreen = ({ pastLife, newAgent, onStartNewLife }) => {
+  return (
+    <div>
+      <h2>Life Recap</h2>
+      <p>Achievements: {pastLife.achievements.join(", ")}</p>
+      <h2>New Life Preview</h2>
+      <p>Traits: {newAgent.traits.join(", ")}</p>
+      <p>Skills: {Object.entries(newAgent.skills).map(([name, skill]) => `${name} (Lv ${skill.level})`).join(", ")}</p>
+      <button onClick={() => onStartNewLife("descendants")}>Start Near Descendants</button>
+      <button onClick={() => onStartNewLife("random")}>Random Location</button>
+    </div>
+  );
+};
+```
+---
+Trait Evolution:
+Use emotional history to bias toward positive/neutral/negative.
+Example: If agent had many "high stress" events, bias toward negative traits.
+
+Reincarnation Bonuses:
++1 per maxed skill is balanced and rewarding.
+Consider capping at +5 or +10 to prevent stat inflation.
+
+Family Tree:
+Start with a simple list; expand to a tree if needed.
+Trait System Design
+1. Trait Domains & Progression
+AgeTrait Groups (Domain)NotesInfantTemperament1 traitToddlerTemperament + Socialization2 traitsChild(Temperament→Emotional) + Socialization + Cognition3 traits, Temperament evolvesTeenagerEmotional + (Socialization→Interaction) + Cognition + Identity4 traitsYoung AdultEmotional + Interaction + (Cognition→Purpose) + Identity + Morals5 traitsAdultEmotional + Interaction + Purpose + (Identity→Perspective) + Morals5 traitsElderEmotional + Interaction + (Purpose→Legacy) + Perspective + Morals5 traits
+2. Trait Types
+Positive: +2 to related stat or behavior.
+Neutral: No modifier, or situational.
+Negative: -2 to related stat or behavior.
+3. Trait Evolution Rules
+Neutral → Positive/Neutral/Negative (weighted by emotional history).
+Positive → Positive/Neutral.
+Negative → Negative/Neutral.
+Transition Tables: Define how traits evolve between domains.
+rait Inheritance:
+If parents share the same trait, increase chance of inheriting it.
+If no temperament traits exist, pick a random one.
+
+Reincarnation Bonuses:
+Cap stat bonuses at a reasonable limit (e.g., +10 max).
+Consider diminishing returns after 3-4 stacked bonuses.
+
+Family Tree:
+Handle cases where parents/children are missing (e.g., orphans, first agent).
+Babies are born with one trait (in the Temperament domain).
+Both parents’ traits influence the baby’s trait, but only one is selected (with possible blending or mutation).
+Process:
+Collect all traits from both parents.
+Filter for Temperament domain traits.
+Randomly select one trait from the filtered list.
+10% chance for a new random trait (mutation).
+Stats vs. Skills: Core Design
+1. Definitions
+
+Stats:
+Innate attributes (inherited from parents, fixed or slow-growing).
+Affect how fast skills improve and how effective they are.
+Example: Strength, Agility, Intellect, Perception, Willpower.
+
+Skills:
+Learned abilities (start at 0, improve with use).
+Not inherited (only stats/traits are).
+Example: Foraging, Smithing, Combat, Teaching.
+
+2. How Stats Affect Skills
+StatAffects Skill Growth/EffectivenessExampleStrength+Melee damage, +Carrying capacity, +Mining speedHigher strength = more damage per hitAgility+Ranged accuracy, +Dodge chance, +Crafting precisionHigher agility = better archery, less wasteIntellect+XP gain for complex skills (e.g., Alchemy, Teaching)Higher intellect = faster skill-upsPerception+Foraging yield, +Tracking, +Avoiding trapsHigher perception = find more herbsWillpower+Resistance to stress, +Mana regen, +Learning speedHigher willpower = faster skill mastery
+Stat Growth:
+Stats grow very slowly (e.g., +1 every 10 levels in a related skill).
+Reincarnation bonuses are the main way to permanently improve stats.
+
+Skill Mastery:
+Make maxing a skill challenging but rewarding.
+Example: Require 100,000 XP to max a skill, with diminishing returns.
+If a skill reaches max level (e.g., 100) in a past life:
+Next life gets a permanent bonus to the primary stat for that skill.
+Example: Maxing Smithing (primary stat: Strength) → Next life gets +2 Strength.
+
+No direct skill inheritance (only stat bonuses).
+How Skills Affect Stats
+Skills do not directly raise stats, but:
+Mastering a skill can unlock perks that grant stat bonuses.
+Using a skill can temporarily boost related stats (e.g., "Adrenaline Rush" from Combat).
+ Core Gameplay
+
+Reincarnation & Legacy:
+Players control a single agent per life, with permadeath.
+Inherited DNA, traits, and skills from parents (and past lives if mastered).
+Legacy system: Descendants, built structures, and reputations persist.
+Family & Lineage:
+Agents have parents, children, and extended family.
+Traits and Stats  are passed down genetically.
+Life Stages:
+Childhood (learning), adulthood (full agency), old age (declining stats, high wisdom).
+
+2. Agent Depth
+
+DNA & Traits:
+Physical appearance and base stats inherited from parents.
+Random mutations or environmental influences.
+Traits affect behavior, stats, and interactions.
+
+Skills & Knowledge:
+Reincarnation bonuses for mastered skills in past lives.
+Needs & Emotions:
+Expanded hidden needs (temperature, sanity, stress).
+Emotional and mood systems (PAD model).
+Personality baselines and trait-driven behavior.
+
+3. World & Simulation
+
+Persistent World:
+The world continues to evolve between player lives.
+Descendants and structures remain, creating a living history.
+
+Dynamic Events:
+Random encounters, disasters, and opportunities.
+Procedural storytelling based on agent actions.
+
+Biome & Resource Inheritance:
+Starting location affects available resources and challenges.
+Cultural knowledge and regional customs.

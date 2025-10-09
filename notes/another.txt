@@ -1,0 +1,289 @@
+Perfect — you want a **condensed world design document** that captures *every system and dataset* cleanly and consistently, in the same structured format as your example (emoji header + compact descriptive lists).
+Here’s the full comprehensive version including **head shapes, ears, tails, hair, biomes, resources, tiles, jobs, crafting, recipes, and item tags** — all deeply detailed yet concise:
+
+---
+
+## 🌍 WORLD STRUCTURE
+
+### 🪐 Generation Layers
+
+Order of operations:
+
+1. **Seed** → Random base + parameters
+2. **Arrays** → Create world grids (elevation, moisture, temperature, etc.)
+3. **Mantle / Plates / Motion** → Plate tectonics + continental drift
+4. **Uplift / Subduction / Erosion** → Terrain sculpting
+5. **Ice / Melt / Isostasy** → Climate stabilization
+6. **Volcano / Seafloor / Rivers** → Terrain detailing
+7. **Wind / Moisture / Climate** → Atmospheric simulation
+8. **Soil / Biome / Resources / Life** → Ecosystem creation
+9. **Weather / Features / Build** → Populate and render world
+
+---
+
+## 🧠 TRAIT DOMAINS — Updated
+
+Traits evolve dynamically with experience and age across:
+
+* Temperament
+* Emotional
+* Social
+* Cognition
+* Interaction
+* Identity
+* Moral
+* Perspective
+* Purpose
+* Ethics
+* Legacy
+
+---
+
+## 👤 HEAD SHAPES
+
+* Circular
+* Oval
+* Square
+* Diamond
+* Heart
+* Triangular
+* Beastly (elongated, animalistic)
+* Chitinous (insectoid)
+* Amorphous (slime-like)
+
+---
+
+## 👂 EAR TYPES
+
+* Human (Round, Small, Large)
+* Pointed (Elven, Fae)
+* Furred (Canine, Feline)
+* Fin (Aquatic)
+* Horned (Demon, Beast)
+* Feathered (Avian)
+* Frilled (Reptilian)
+
+---
+
+## 🦴 TAIL TYPES
+
+* None
+* Short / Stub
+* Long (Prehensile, Decorative)
+* Fin (Aquatic)
+* Spiked / Armored
+* Plumed / Fluffy
+* Segmented / Insectoid
+* Tendril / Ethereal
+
+---
+
+## 💇 HAIR TYPES
+
+**Texture:** Straight, Wavy, Curly, Coiled, Wispy
+**Length:** Buzzed, Short, Medium, Long, Floor
+**Style:** Loose, Braided, Ponytail, Spiked, Mohawk, Bun, Wild
+**Material:** Hair, Wool, Feathers, Scales, Filaments, Tendrils
+
+---
+
+## 🧍 BODY TYPING
+
+**Somatotypes:** Ectomorph, Mesomorph, Endomorph
+**Body Shapes:** Pear, Inverted Triangle, Apple, Rectangle, Hourglass
+**Limb Structure:** Plantigrade, Digitigrade, Ungulate, Serpentine, Aquatic
+**Height Classes:** Dwarf, Short, Average, Tall, Giant
+
+---
+
+## 👁️ EYE TYPES
+
+**Shape:** Almond, Round, Monolid, Downturned, Upturned, Hooded
+**Spacing:** Close-set, Normal-set, Wide-set
+**Depth:** Deep-set, Normal-set, Protruding
+**Pupil:** Round, Vertical, Slit, Cross, None, Glowing
+**Color:** Human hues + fantasy pigments (amber, violet, bioluminescent)
+
+---
+
+## 🦴 SPRITE RENDERING & CONSTRUCTION
+
+**Render Order:** Tail → Back Legs → Torso → Arms → Head → Face → Hair → Accessories
+**Symmetry:** Mirrored default; asymmetric for scars/mutations
+**Shape:** DNA-based deformation (width, limb length, height, posture)
+**Color:** Indexed palettes (body, hair, eyes, clothing)
+**Canvas:** 64×128px
+**Output:** PNG / Array
+**Animation States:** Idle, Move, Attack, Work, Sleep, Emotion, Death
+**Expression States:** Joy, Anger, Fatigue, Affection, Stealth
+
+---
+
+## 🌿 BIOMES
+
+1. **Oceanic** – Coral, Shells, Salt, Fish
+2. **Coastal** – Driftwood, Sand, Crabs, Seagrass
+3. **Grassland** – Herbs, Grain, Herbivores
+4. **Forest** – Timber, Mushrooms, Fauna
+5. **Jungle** – Exotic Fruits, Medicinals, Predators
+6. **Swamp** – Peat, Insects, Amphibians
+7. **Desert** – Cactus, Stone, Reptiles, Rare Metals
+8. **Tundra** – Moss, Ice, Fur-bearing Creatures
+9. **Mountain** – Ore, Stone, Goats, Snow
+10. **Volcanic** – Basalt, Sulfur, Crystals
+11. **Cavern** – Minerals, Fungi, Insects
+12. **Plains** – Grass, Livestock, Crops
+13. **Steppe** – Sparse Trees, Nomads, Wind
+14. **Riverlands** – Freshwater, Clay, Fish
+15. **Badlands** – Fossils, Dust, Relics
+
+---
+
+## 💎 RESOURCES BY BIOME
+
+* **Forest:** Wood, Resin, Fruit, Game
+* **Mountain:** Iron, Coal, Gems, Snow
+* **Desert:** Sand, Glass, Cactus Juice
+* **Oceanic:** Fish, Salt, Coral, Pearls
+* **Swamp:** Mud, Algae, Herbs, Peat
+* **Tundra:** Ice, Fur, Bone, Oil
+* **Plains:** Grain, Livestock, Clay
+* **Volcanic:** Sulfur, Obsidian, Crystal
+
+---
+
+## 🧱 TILE TYPES
+
+* Water (Ocean, River, Lake)
+* Sand
+* Grass
+* Dirt
+* Rock
+* Snow
+* Forest
+* Jungle
+* Swamp
+* Mountain
+* Lava
+* Ice
+  Each tile stores: elevation, moisture, biome, temperature, fertility, occupancy
+
+---
+
+## ⚒️ JOB CATEGORIES
+
+* **Gathering:** Miner, Fisher, Forager, Logger
+* **Crafting:** Smith, Carpenter, Tailor, Cook, Brewer, Scribe, Enchanter
+* **Construction:** Mason, Builder, Architect, Engineer
+* **Social:** Trader, Priest, Performer, Teacher
+* **Combat:** Guard, Soldier, Hunter, Ranger, Assassin
+* **Arcane:** Mage, Alchemist, Ritualist, Seer
+* **Agrarian:** Farmer, Shepherd, Gardener, Miller
+
+---
+
+## 🧪 CRAFTING SYSTEM
+
+**Base Materials:** Wood, Stone, Clay, Fiber, Metal, Gem, Hide, Bone
+**Crafting Stations:** Anvil, Kiln, Loom, Workbench, Alchemy Table, Cooking Pot, Enchanting Circle
+**Crafting Progression:**
+Primitive → Artisan → Advanced → Masterwork → Enchanted
+
+---
+
+## 🍽️ RECIPE STRUCTURE
+
+Each recipe defines:
+
+* Input items (and quantities)
+* Tools required
+* Output item(s)
+* Skill level required
+* Crafting domain (Cooking, Smithing, Tailoring, etc.)
+  Example:
+  **Iron Sword**
+  Inputs: Iron Ingot ×2, Wood ×1
+  Tool: Anvil
+  Output: Sword (Quality: Common)
+  Skill: Smithing (Novice+)
+
+---
+
+## 🏷️ ITEM TAGS
+
+Used for sorting, behavior, and crafting logic.
+Common tags:
+
+* `material`
+* `consumable`
+* `edible`
+* `liquid`
+* `wearable`
+* `weapon`
+* `tool`
+* `magical`
+* `resource`
+* `currency`
+* `building_material`
+* `organic`
+* `rare`
+* `fragile`
+* `flammable`
+* `conductive`
+* `enchanted`
+
+---
+
+## 🌦️ WEATHER & CLIMATE TYPES
+
+* **Arid:** Dry, Desert, Hot Winds
+* **Temperate:** Balanced Rainfall, Four Seasons
+* **Tropical:** High Heat, Monsoons
+* **Polar:** Snow, Ice, Low Sunlight
+* **Mountain:** Cold, Windy, Snow Line
+* **Coastal:** Humid, Misty, Mild
+* **Volcanic:** Ash Storms, Sulfurous Air
+
+---
+
+## 🧬 DNA TRAITS
+
+DNA governs appearance and motion:
+
+* Height, Width, Limb Length, Muscle Density
+* Skin, Hair, Eye Color
+* Tail/Ear Presence
+* Posture and Gait
+* Mutation Probability
+* Animation Tempo
+
+---
+
+## 🧠 ANIMATION PROFILES
+
+* **Idle:** Breathing, Swaying
+* **Move:** Walk, Run, Slither, Swim, Fly
+* **Work:** Chop, Mine, Craft, Till
+* **Combat:** Strike, Block, Cast
+* **Emotion:** Bounce (Joy), Stomp (Anger), Sway (Affection), Slump (Fatigue)
+
+---
+
+## 🧩 INTERACTION DOMAINS
+
+* **Physical:** Movement, Attack, Touch
+* **Social:** Talk, Trade, Teach, Perform
+* **Cognitive:** Plan, Remember, Learn, Create
+* **Emotional:** Comfort, Taunt, Empathize
+* **Arcane:** Channel, Bless, Curse, Transmute
+
+---
+
+Would you like me to follow this format and add sections for:
+
+* **Factions, Cultures, Religion/Beliefs**
+* **Economy (currency, trade routes)**
+* **Festivals, Rituals, Magic system**
+* **Disease, Addiction, Affinity, Leylines**
+
+Those would complete the world document.

@@ -1,0 +1,905 @@
+flowchart TD
+  Start[Professions]
+
+  %% ===== SURVIVALIST DOMAIN =====
+  subgraph Survivalist[" SURVIVALIST "]
+    direction TB
+
+    %% Hunting Path
+    Wilding1[Wilding] --> Tracker
+    Tracker --> Trapper
+    Trapper --> Huntsman
+    Huntsman --> Falconer
+    Falconer --> Warrener
+    Warrener --> Gamekeeper
+
+    %% Forestry Path
+    Wilding2[Wilding] --> Woodcutter
+    Woodcutter --> Faggoter
+    Faggoter --> Collier
+    Collier --> Lumberjack
+    Lumberjack --> Forester
+    Forester --> Woodward
+    Woodward --> Verderer
+    Verderer --> Parker
+
+    %% Fishing Path
+    Wilding3[Wilding] --> Angler
+    Angler --> Netter
+    Netter --> Fisherman
+    Fisherman --> Trawler
+    Trawler --> Whaler
+  end
+
+  %% ===== COMBAT DOMAIN =====
+  subgraph Combat[" COMBAT "]
+    direction TB
+
+    %% Infantry Path
+    Recruit1[Recruit] --> Footsoldier
+    Footsoldier --> Pikeman
+    Pikeman --> Halberdier
+    Halberdier --> ManAtArms
+    ManAtArms --> Swordsman
+    Swordsman --> KnightInf[Knight]
+    KnightInf --> Champion
+    Champion --> MarshalInf[Marshal]
+
+    %% Cavalry Path
+    Recruit2[Recruit] --> Rider
+    Rider --> Lancer
+    Lancer --> Cavalry
+    Cavalry --> Cavalier
+    Cavalier --> KnightCav[Knight]
+    KnightCav --> ChampionCav[Champion]
+    ChampionCav --> MarshalCav[Marshal]
+
+    %% Archery Path
+    Recruit3[Recruit] --> Bowman
+    Bowman --> Archer
+    Archer --> Crossbowman
+    Crossbowman --> Longbowman
+    Longbowman --> Marksman
+    Marksman --> CaptainArch[Captain]
+    CaptainArch --> MarshalArch[Marshal]
+
+    %% Siege Path
+    Recruit4[Recruit] --> Sapper
+    Sapper --> MinerCombat[Miner]
+    MinerCombat --> Bombardier
+    Bombardier --> Siegewright
+    Siegewright --> Artillerist
+    Artillerist --> SiegeMaster
+
+    %% Naval Path
+    Recruit5[Recruit] --> Seaman
+    Seaman --> Sailor
+    Sailor --> Bosun
+    Bosun --> Quartermaster
+    Quartermaster --> CaptainNav[Captain]
+    CaptainNav --> Commodore
+    Commodore --> Admiral
+
+    %% Assassin Path
+    Recruit6[Recruit] --> Infiltrator
+    Infiltrator --> SpyCombat[Spy]
+    SpyCombat --> Poisoner
+    Poisoner --> Cutthroat
+    Cutthroat --> Assassin
+    Assassin --> Spymaster
+  end
+
+  %% ===== ENFORCER DOMAIN =====
+  subgraph Enforcer[" ENFORCER "]
+    direction TB
+
+    %% Guard Path
+    Wardkin1[Wardkin] --> Watchman
+    Watchman --> Sentry
+    Sentry --> Guard
+    Guard --> Shieldbearer
+    Shieldbearer --> Constable
+    Constable --> Bailiff
+    Bailiff --> Sheriff
+
+    %% Judicial Path
+    Wardkin2[Wardkin] --> Beadle
+    Beadle --> Catchpole
+    Catchpole --> Reeve
+    Reeve --> Hayward
+    Hayward --> Magistrate
+    Magistrate --> Justice
+    Justice --> Judge
+
+    %% Prison Path
+    Wardkin3[Wardkin] --> Turnkey
+    Turnkey --> Gaoler
+    Gaoler --> Torturer
+    Torturer --> Headsman
+  end
+
+  %% ===== CRIMINAL DOMAIN =====
+  subgraph Criminal[" CRIMINAL "]
+    direction TB
+
+    %% Thief Path
+    Rogue1[Rogue] --> Cutpurse
+    Cutpurse --> Pickpocket
+    Pickpocket --> Burglar
+    Burglar --> Footpad
+    Footpad --> BrigandThief[Brigand]
+    BrigandThief --> OutlawThief[Outlaw]
+
+    %% Highway Path
+    Rogue2[Rogue] --> Vagabond
+    Vagabond --> Highwayman
+    Highwayman --> Bandit
+    Bandit --> BrigandHigh[Brigand]
+    BrigandHigh --> OutlawHigh[Outlaw]
+
+    %% Assassin Path
+    Rogue3[Rogue] --> Knifeman
+    Knifeman --> CutthroatCrim[Cutthroat]
+    CutthroatCrim --> PoisonerCrim[Poisoner]
+    PoisonerCrim --> InfiltratorCrim[Infiltrator]
+    InfiltratorCrim --> SpyCrim[Spy]
+    SpyCrim --> AssassinCrim[Assassin]
+    AssassinCrim --> SpymasterCrim[Spymaster]
+
+    %% Underworld Path
+    Rogue4[Rogue] --> Fence
+    Fence --> Smuggler
+    Smuggler --> Contrabander
+    Contrabander --> Blackmarketeer
+    Blackmarketeer --> Underlord
+
+    %% Deception Path
+    Rogue5[Rogue] --> Cozener
+    Cozener --> Mountebank
+    Mountebank --> Counterfeiter
+    Counterfeiter --> Forger
+    Forger --> Kingpin
+
+    %% Poaching Path
+    Rogue6[Rogue] --> Poacher
+    Poacher --> TrapperPoach[Trapper]
+    TrapperPoach --> OutlawPoach[Outlaw]
+  end
+
+  %% ===== HOSPITALITY DOMAIN =====
+  subgraph Hospitality[" HOSPITALITY "]
+    direction TB
+
+    %% Service Path
+    Hearthling1[Hearthling] --> Page
+    Page --> Footman
+    Footman --> Valet
+    Valet --> Butler
+    Butler --> StewardHosp[Steward]
+    StewardHosp --> Chamberlain
+    Chamberlain --> Seneschal
+
+    %% Kitchen Path
+    Hearthling2[Hearthling] --> Scullion
+    Scullion --> PotboyKitch[Potboy]
+    PotboyKitch --> CookKitch[Cook]
+    CookKitch --> Roaster
+    Roaster --> Pastrycook
+    Pastrycook --> BakerKitch[Baker]
+    BakerKitch --> Headchef
+
+    %% Beverage Path
+    Hearthling3[Hearthling] --> Cupbearer
+    Cupbearer --> Tapster
+    Tapster --> Alewife
+    Alewife --> BrewerHosp[Brewer]
+    BrewerHosp --> VintnerHosp[Vintner]
+    VintnerHosp --> Sommelier
+
+    %% Inn Path
+    Hearthling4[Hearthling] --> Ostler
+    Ostler --> Groom
+    Groom --> Stablehand
+    Stablehand --> Taverner
+    Taverner --> Innkeeper
+    Innkeeper --> Hosteler
+
+    %% Household Path
+    Hearthling5[Hearthling] --> Chambermaid
+    Chambermaid --> Laundress
+    Laundress --> Housekeeper
+
+    %% Table Service Path
+    Hearthling6[Hearthling] --> Ewerer
+    Ewerer --> Carver
+    Carver --> Sewer
+    Sewer --> Pantler
+  end
+
+  %% ===== EXPLORER DOMAIN =====
+  subgraph Explorer[" EXPLORER "]
+    direction TB
+
+    %% Land Exploration Path
+    Wayfarer1[Wayfarer] --> Scout
+    Scout --> Outrider
+    Outrider --> Pathfinder
+    Pathfinder --> Surveyor
+    Surveyor --> Cartographer
+    Cartographer --> Navigator
+    Navigator --> ExplorerMaster[Explorer]
+
+    %% Maritime Path
+    Wayfarer2[Wayfarer] --> Cabinboy
+    Cabinboy --> Deckhand
+    Deckhand --> SailorExp[Sailor]
+    SailorExp --> Mariner
+    Mariner --> Pilot
+    Pilot --> BoatswainExp[Boatswain]
+    BoatswainExp --> Coxswain
+    Coxswain --> QuartermasterExp[Quartermaster]
+    QuartermasterExp --> Purser
+    Purser --> CaptainExp[Captain]
+    CaptainExp --> CommodoreExp[Commodore]
+    CommodoreExp --> AdmiralExp[Admiral]
+
+    %% Mining Path
+    Wayfarer3[Wayfarer] --> Delver
+    Delver --> Digger
+    Digger --> MinerExp[Miner]
+    MinerExp --> SapperExp[Sapper]
+    SapperExp --> Quarryman
+    Quarryman --> Prospector
+    Prospector --> Smelter
+  end
+
+  %% ===== MAGE DOMAIN =====
+  subgraph Mage[" MAGE "]
+    direction TB
+
+    %% Arcane Path
+    Arcaneling1[Arcaneling] --> Apprentice
+    Apprentice --> Adept
+    Adept --> Magus
+    Magus --> Spellweaver
+    Spellweaver --> Runemaster
+    Runemaster --> Sorcerer
+    Sorcerer --> Archmage
+
+    %% Alchemy Path
+    Arcaneling2[Arcaneling] --> Mixologist
+    Mixologist --> Alchemist
+    Alchemist --> Potioner
+    Potioner --> Enchanter
+    Enchanter --> Artificer
+    Artificer --> Transmuter
+
+    %% Divination Path
+    Arcaneling3[Arcaneling] --> Stargazer
+    Stargazer --> Astronomer
+    Astronomer --> Astrologer
+    Astrologer --> Augur
+    Augur --> Diviner
+    Diviner --> Oracle
+
+    %% Combat Magic Path
+    Arcaneling4[Arcaneling] --> Battlemage
+    Battlemage --> Spellblade
+    Spellblade --> Hexer
+    Hexer --> Warlock
+    Warlock --> Warmage
+    Warmage --> ArchmageWar[Archmage]
+  end
+
+  %% ===== ARTISAN DOMAIN =====
+  subgraph Artisan[" ARTISAN "]
+    direction TB
+
+    %% Blacksmith Path
+    Craftling1[Craftling] --> Forgehand
+    Forgehand --> Nailsmith
+    Nailsmith --> Blacksmith
+    Blacksmith --> Farrier
+    Farrier --> Locksmith
+    Locksmith --> Toolmaker
+    Toolmaker --> Bladesmith
+    Bladesmith --> Weaponsmith
+    Weaponsmith --> Armorer
+
+    %% Silversmith Path
+    Craftling2[Craftling] --> Wiremaker
+    Wiremaker --> Silversmith
+    Silversmith --> Goldsmith
+    Goldsmith --> Jeweler
+    Jeweler --> Gemcutter
+    Gemcutter --> Engraver
+    Engraver --> Gilder
+
+    %% Metalworker Path
+    Craftling3[Craftling] --> Pewterer
+    Pewterer --> Brazier
+    Brazier --> Tinker
+    Tinker --> Chainmaker
+    Chainmaker --> Bellfounder
+    Bellfounder --> Founder
+
+    %% Carpenter Path
+    Craftling4[Craftling] --> Woodwright
+    Woodwright --> Carpenter
+    Carpenter --> Joiner
+    Joiner --> Cabinetmaker
+    Cabinetmaker --> TurnerArt[Turner]
+    TurnerArt --> Carver
+    Carver --> Masterwright
+
+    %% Bowyer Path
+    Craftling5[Craftling] --> Bowyer
+    Bowyer --> Fletcher
+    Fletcher --> Arrowsmith
+
+    %% Mason Path
+    Craftling6[Craftling] --> Brickmaker
+    Brickmaker --> Bricklayer
+    Bricklayer --> Mason
+    Mason --> Stonemason
+    Stonemason --> Paviour
+    Paviour --> QuarrymanArt[Quarryman]
+
+    %% Potter Path
+    Craftling7[Craftling] --> Potter
+    Potter --> Earthenware
+    Earthenware --> Ceramicist
+
+    %% Glassworker Path
+    Craftling8[Craftling] --> Glazier
+    Glazier --> Glassblower
+    Glassblower --> Stainer
+
+    %% Small Crafts Paths
+    Craftling9[Craftling] --> Basketmaker
+    Craftling10[Craftling] --> Brushmaker
+    Craftling11[Craftling] --> Combmaker
+    Craftling12[Craftling] --> Buttonmaker
+    Craftling13[Craftling] --> Pinmaker
+    Craftling14[Craftling] --> Needlemaker
+    Craftling15[Craftling] --> Spooner
+    Craftling16[Craftling] --> Horner
+  end
+
+  %% ===== SCHOLAR DOMAIN =====
+  subgraph Scholar[" SCHOLAR "]
+    direction TB
+
+    %% Academic Path
+    Inkling1[Inkling] --> Usher
+    Usher --> Pedagogue
+    Pedagogue --> Tutor
+    Tutor --> Schoolmaster
+    Schoolmaster --> Bachelor
+    Bachelor --> Master
+    Master --> Doctor
+    Doctor --> Fellow
+    Fellow --> Lecturer
+    Lecturer --> Professor
+
+    %% Scribal Path
+    Inkling2[Inkling] --> Copyist
+    Copyist --> Scribe
+    Scribe --> Scrivener
+    Scrivener --> Clerk
+    Clerk --> Notary
+    Notary --> Secretary
+
+    %% Archive Path
+    Inkling3[Inkling] --> Keeper
+    Keeper --> Archivist
+    Archivist --> Librarian
+    Librarian --> Chronicler
+    Chronicler --> Historiographer
+
+    %% Illumination Path
+    Inkling4[Inkling] --> Illuminator
+    Illuminator --> Calligrapher
+    Calligrapher --> Limner
+
+    %% Philosophy Path
+    Inkling5[Inkling] --> Thinker
+    Thinker --> Philosopher
+    Philosopher --> Theologian
+    Theologian --> Rhetorician
+    Rhetorician --> Sage
+
+    %% Science Path
+    Inkling6[Inkling] --> Naturalist
+    Naturalist --> Mathematician
+    Mathematician --> AlchemistSchol[Alchemist]
+    AlchemistSchol --> Scientist
+  end
+
+  %% ===== SPIRITUAL DOMAIN =====
+  subgraph Spiritual[" SPIRITUAL "]
+    direction TB
+
+    %% Clergy Path
+    Neophyte1[Neophyte] --> Acolyte
+    Acolyte --> Deacon
+    Deacon --> Curate
+    Curate --> Priest
+    Priest --> Parson
+    Parson --> Vicar
+    Vicar --> Rector
+    Rector --> Canon
+    Canon --> Bishop
+    Bishop --> Archbishop
+    Archbishop --> Cardinal
+    Cardinal --> Pope
+
+    %% Monk Path
+    Neophyte2[Neophyte] --> Novice
+    Novice --> Monk
+    Monk --> Friar
+    Friar --> Prior
+    Prior --> Abbot
+
+    %% Nun Path
+    Neophyte3[Neophyte] --> NoviceNun[Novice]
+    NoviceNun --> Nun
+    Nun --> Prioress
+    Prioress --> Abbess
+
+    %% Church Service Path
+    Neophyte4[Neophyte] --> Chorister
+    Chorister --> Cantor
+    Cantor --> Bellringer
+    Bellringer --> Sexton
+    Sexton --> Sacristan
+
+    %% Monastic Service Path
+    Neophyte5[Neophyte] --> Cellarer
+    Cellarer --> Almoner
+    Almoner --> Infirmarer
+    Infirmarer --> Hospitaller
+
+    %% Hermit Path
+    Neophyte6[Neophyte] --> Anchorite
+    Anchorite --> Hermit
+    Hermit --> Pilgrim
+
+    %% Preaching Path
+    Neophyte7[Neophyte] --> Preacher
+    Preacher --> Pardoner
+    Pardoner --> Summoner
+
+    %% Nature Path
+    Neophyte8[Neophyte] --> HerbalistSpir[Herbalist]
+    HerbalistSpir --> BotanistSpir[Botanist]
+    BotanistSpir --> NaturalistSpir[Naturalist]
+    NaturalistSpir --> Druid
+
+    %% Prophecy Path
+    Neophyte9[Neophyte] --> Mystic
+    Mystic --> Seer
+    Seer --> Prophet
+    Prophet --> OracleSpir[Oracle]
+  end
+
+  %% ===== ENTERTAINER DOMAIN =====
+  subgraph Entertainer[" ENTERTAINER "]
+    direction TB
+
+    %% Percussion Path
+    Performer1[Performer] --> Drummer
+    Drummer --> Timpanist
+    Timpanist --> Percussionist
+
+    %% Wind Instrument Path
+    Performer2[Performer] --> Piper
+    Piper --> Flutist
+    Flutist --> Trumpeter
+    Trumpeter --> Hornblower
+
+    %% String Instrument Path
+    Performer3[Performer] --> Fiddler
+    Fiddler --> Harper
+    Harper --> Lutanist
+    Lutanist --> Violist
+
+    %% Bard Path
+    Performer4[Performer] --> Minstrel
+    Minstrel --> Bard
+    Bard --> Troubadour
+    Troubadour --> Jongleur
+    Jongleur --> Virtuoso
+
+    %% Acrobat Path
+    Performer5[Performer] --> Tumbler
+    Tumbler --> Juggler
+    Juggler --> Acrobat
+    Acrobat --> Contortionist
+
+    %% Jester Path
+    Performer6[Performer] --> Fool
+    Fool --> Jester
+    Jester --> CourtJester
+
+    %% Theater Path
+    Performer7[Performer] --> Player
+    Player --> Actor
+    Actor --> Masquer
+    Masquer --> Playwright
+
+    %% Dance Path
+    Performer8[Performer] --> Dancer
+    Dancer --> Choreographer
+
+    %% Storytelling Path
+    Performer9[Performer] --> Storyteller
+    Storyteller --> Raconteur
+
+    %% Animal Entertainment Path
+    Performer10[Performer] --> Bearward
+    Bearward --> Dogkeeper
+    Dogkeeper --> Cockmaster
+
+    %% Gambling Path
+    Performer11[Performer] --> Dicer
+    Dicer --> Cardsharp
+  end
+
+  %% ===== CRAFTSMAN DOMAIN =====
+  subgraph Craftsman[" CRAFTSMAN "]
+    direction TB
+
+    %% Vehicle Path
+    Apprentling1[Apprentling] --> Cartwright
+    Cartwright --> Wainwright
+    Wainwright --> Wheelwright
+    Wheelwright --> Charioteer
+    Charioteer --> SiegewrightCraft[Siegewright]
+
+    %% Ship Path
+    Apprentling2[Apprentling] --> Caulker
+    Caulker --> Rigger
+    Rigger --> Shipwright
+    Shipwright --> Sailmaker
+    Sailmaker --> RopemakerShip[Ropemaker]
+
+    %% Barrel Path
+    Apprentling3[Apprentling] --> Cooper
+    Cooper --> Hooper
+
+    %% Furniture Path
+    Apprentling4[Apprentling] --> JoinerCraft[Joiner]
+    JoinerCraft --> CabinetmakerCraft[Cabinetmaker]
+    CabinetmakerCraft --> Furnisher
+    Furnisher --> Ebenist
+
+    %% Roofing Path
+    Apprentling5[Apprentling] --> Thatcher
+    Thatcher --> Tiler
+    Tiler --> Roofer
+    Roofer --> Slater
+
+    %% Sculpture Path
+    Apprentling6[Apprentling] --> Sculptor
+    Sculptor --> Stonecarver
+    Stonecarver --> Ivorcarver
+    Ivorcarver --> Statuary
+    Statuary --> Monumentor
+
+    %% Coffin Path
+    Apprentling7[Apprentling] --> Coffinwright
+  end
+
+  %% ===== WEAVER DOMAIN =====
+  subgraph Weaver[" WEAVER "]
+    direction TB
+
+    %% Textile Production Path
+    Threadling1[Threadling] --> Carder
+    Carder --> Comber
+    Comber --> Spinner
+    Spinner --> WeaverText[Weaver]
+    WeaverText --> Fuller
+    Fuller --> Bleacher
+    Bleacher --> Dyer
+
+    %% Garment Path
+    Threadling2[Threadling] --> Seamstress
+    Seamstress --> Tailor
+    Tailor --> Embroiderer
+    Embroiderer --> Lacemaker
+    Lacemaker --> Quilter
+
+    %% Accessories Path
+    Threadling3[Threadling] --> Hosier
+    Hosier --> Glover
+    Glover --> Hatter
+    Hatter --> Milliner
+
+    %% Footwear Path
+    Threadling4[Threadling] --> Cobbler
+    Cobbler --> Cordwainer
+
+    %% Specialty Textiles Path
+    Threadling5[Threadling] --> Rugmaker
+    Rugmaker --> Tapestrier
+    Tapestrier --> Vesturer
+
+    %% Rope Path
+    Threadling6[Threadling] --> RopemakerWeav[Ropemaker]
+    RopemakerWeav --> Netmaker
+    Netmaker --> Tentmaker
+
+    %% Felt Path
+    Threadling7[Threadling] --> Felter
+  end
+
+  %% ===== STATESMAN DOMAIN =====
+  subgraph Statesman[" STATESMAN "]
+    direction TB
+
+    %% Noble Path
+    Courtling1[Courtling] --> Squire
+    Squire --> Esquire
+    Esquire --> Gentleman
+    Gentleman --> KnightNoble[Knight]
+    KnightNoble --> Baronet
+    Baronet --> Baron
+    Baron --> Viscount
+    Viscount --> Earl
+    Earl --> Marquess
+    Marquess --> Duke
+    Duke --> Prince
+    Prince --> King
+
+    %% Governance Path
+    Courtling2[Courtling] --> ReeveGov[Reeve]
+    ReeveGov --> BailiffGov[Bailiff]
+    BailiffGov --> StewardGov[Steward]
+    StewardGov --> Exchequer
+    Exchequer --> Treasurer
+    Treasurer --> Chancellor
+    Chancellor --> Regent
+
+    %% Diplomatic Path
+    Courtling3[Courtling] --> Pursuivant
+    Pursuivant --> Herald
+    Herald --> MessengerDip[Messenger]
+    MessengerDip --> Emissary
+    Emissary --> Envoy
+    Envoy --> Ambassador
+    Ambassador --> Diplomat
+
+    %% Legal Path
+    Courtling4[Courtling] --> Solicitor
+    Solicitor --> Attorney
+    Attorney --> Proctor
+    Proctor --> Advocate
+    Advocate --> Barrister
+    Barrister --> Coroner
+    Coroner --> Escheator
+
+    %% Courtier Path
+    Courtling5[Courtling] --> PageCourt[Page]
+    PageCourt --> Courtier
+    Courtier --> ChamberlainCourt[Chamberlain]
+    ChamberlainCourt --> SeneschalCourt[Seneschal]
+
+    %% Tax Path
+    Courtling6[Courtling] --> Affeeror
+    Affeeror --> Weighmaster
+    Weighmaster --> Exciseman
+    Exciseman --> Customs
+    Customs --> Taxcollector
+  end
+
+  %% ===== MERCHANT DOMAIN =====
+  subgraph Merchant[" MERCHANT "]
+    direction TB
+
+    %% General Trade Path
+    Barterkin1[Barterkin] --> Hawker
+    Hawker --> Peddler
+    Peddler --> Chapman
+    Chapman --> Huckster
+    Huckster --> Monger
+    Monger --> MerchantTrade[Merchant]
+    MerchantTrade --> Trader
+    Trader --> Magnate
+
+    %% Fabric Merchant Path
+    Barterkin2[Barterkin] --> Mercer
+    Mercer --> Draper
+    Draper --> Silkmerchant
+
+    %% Food Merchant Path
+    Barterkin3[Barterkin] --> Costermonger
+    Costermonger --> Eggmonger
+    Eggmonger --> Cheesemonger
+    Cheesemonger --> Fishmonger
+    Fishmonger --> ButcherMerch[Butcher]
+    ButcherMerch --> Poulter
+
+    %% Dry Goods Path
+    Barterkin4[Barterkin] --> Grocer
+    Grocer --> Spicer
+    Spicer --> Salter
+    Salter --> Oilman
+
+    %% Material Merchant Path
+    Barterkin5[Barterkin] --> Ironmonger
+    Ironmonger --> Woolmonger
+    Woolmonger --> Cornmonger
+
+    %% Luxury Path
+    Barterkin6[Barterkin] --> Perfumer
+    Perfumer --> Gemmerchant
+    Gemmerchant --> Artdealer
+
+    %% Supply Merchant Path
+    Barterkin7[Barterkin] --> Chandler
+    Chandler --> Shipchandler
+
+    %% Maritime Trade Path
+    Barterkin8[Barterkin] --> Wharfinger
+    Wharfinger --> Factor
+    Factor --> Stapler
+
+    %% Courier Path
+    Barterkin9[Barterkin] --> Runner
+    Runner --> Courier
+    Courier --> MessengerMerch[Messenger]
+    MessengerMerch --> Postrider
+    Postrider --> Postmaster
+
+    %% Finance Path
+    Barterkin10[Barterkin] --> Assayer
+    Assayer --> Moneychanger
+    Moneychanger --> Moneylender
+    Moneylender --> Banker
+    Banker --> GoldsmithMerch[Goldsmith]
+
+    %% Accounting Path
+    Barterkin11[Barterkin] --> Reckoner
+    Reckoner --> Accountant
+    Accountant --> Auditor
+  end
+
+  %% ===== HEALER DOMAIN =====
+  subgraph Healer[" HEALER "]
+    direction TB
+
+    %% Medical Path
+    Lifeward1[Lifeward] --> Nurse
+    Nurse --> Leech
+    Leech --> Physicker
+    Physicker --> Surgeon
+    Surgeon --> BarberSurgeon
+
+    %% Apothecary Path
+    Lifeward2[Lifeward] --> Rootdigger
+    Rootdigger --> HerbalistHeal[Herbalist]
+    HerbalistHeal --> Apothecary
+    Apothecary --> Druggist
+
+    %% Bonesetter Path
+    Lifeward3[Lifeward] --> Bonesetter
+
+    %% Dentist Path
+    Lifeward4[Lifeward] --> Toothdrawer
+
+    %% Eye Path
+    Lifeward5[Lifeward] --> Oculist
+
+    %% Midwife Path
+    Lifeward6[Lifeward] --> Midwife
+
+    %% Wetnurse Path
+    Lifeward7[Lifeward] --> Wetnurse
+
+    %% Plague Path
+    Lifeward8[Lifeward] --> Plagdoctor
+  end
+
+  %% ===== AGRICULTURE DOMAIN =====
+  subgraph Agriculture[" AGRICULTURE "]
+    direction TB
+
+    %% Farming Path
+    Fieldhand1[Fieldhand] --> Cottar
+    Cottar --> Villein
+    Villein --> Husbandman
+    Husbandman --> Plowman
+    Plowman --> Yeoman
+
+    %% Harvest Path
+    Fieldhand2[Fieldhand] --> Gleaner
+    Gleaner --> Sower
+    Sower --> Reaper
+    Reaper --> Thresher
+
+    %% Herding Path
+    Fieldhand3[Fieldhand] --> Gooseherd
+    Gooseherd --> Goatherd
+    Goatherd --> Swineherd
+    Swineherd --> Neatherd
+    Neatherd --> Shepherd
+    Shepherd --> Drover
+
+    %% Dairy Path
+    Fieldhand4[Fieldhand] --> Milkmaid
+    Milkmaid --> Dairymaid
+    Dairymaid --> Buttermaker
+    Buttermaker --> Cheesewright
+
+    %% Beekeeping Path
+    Fieldhand5[Fieldhand] --> Beekeeper
+    Beekeeper --> Apiarist
+
+    %% Orchard Path
+    Fieldhand6[Fieldhand] --> Orchardist
+    Orchardist --> Vinedresser
+    Vinedresser --> VintnerAgri[Vintner]
+
+    %% Hop Path
+    Fieldhand7[Fieldhand] --> Hopper
+
+     %% Flax Path
+    Fieldhand7[Fieldhand] --> Flaxgrower
+    Flaxgrower --> Retter
+    Retter --> Breaker
+    Breaker --> Scutcher
+    Scutcher --> Heckler
+    Heckler --> Linehandler
+    Linehandler --> Towhandler
+    Towhandler --> Flaxmaster
+
+  %% ===== NEW TOWN SERVICES DOMAIN =====
+  subgraph TownServices[" TOWN SERVICES "]
+    direction TB
+    Scavenger --> GongFarmer
+    GongFarmer --> Raker
+    Raker --> NightsoilCollector
+    NightsoilCollector --> WasteMaster
+
+    Lamplighter --> Linkboy
+    Ratcatcher --> VerminController
+    Crier --> Bellman
+    Bellman --> TownAnnouncer
+  end
+
+  %% ===== UPDATED SPIRITUAL DOMAIN =====
+  subgraph Spiritual[" SPIRITUAL "]
+    direction TB
+    %% Previous content
+    Monk --> ScriptoriumMaster
+    ScriptoriumMaster --> IlluminatorMonk
+    Cellarer --> BrewmasterMonk
+    Almoner --> CharitySteward
+  end
+
+  %% ===== CROSS-DOMAIN CONNECTIONS =====
+  Blackmarketeer -.-> Shipchandler
+  HerbalistHeal -.-> BotanistSpir
+  VintnerAgri --> VintnerHosp
+  SiegewrightCraft --> Siegewright
+
+  Start --> TownServices
+  Start --> Criminal
+  Start --> Spiritual
+  Start --> Agriculture
+  Start --> Healer
+  Start --> Merchant
+  Start --> Craftsman
+  Start --> Entertainer
+  Start --> Scholar
+  Start --> Artisan
+  Start --> Mage
+  Start --> Explorer
+  Start --> Hospitality
+  Start --> Enforcer
+  Start --> Combat
+  Start --> Survivalist
+  Start --> Statesman
+  Start --> Weaver

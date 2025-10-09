@@ -1,0 +1,52 @@
+1. Lengths:
+	Hour: 60 minutes
+	Day: 24 hours
+	Week: 10 days
+	Month: 30 days
+	Year: 10 months
+	Total Days in a Year: 300 days
+	Seasons alternate with 38 and 37 days the year begins with Brigide in the middle of Voidgleam.
+
+2.Time:
+	Firstlight: 4 AM - 7 AM
+	Brightrise: 7 AM - 10 PM
+	Highsun: 10 PM - 1 PM
+	Lightwane: 1 PM - 4 PM
+	Duskbloom: 4 PM - 7 PM
+	Dreamfall: 7 PM - 10 PM
+	Starveil: 10 PM - 1 AM
+	Twiritime: 1 AM - 4 AM
+
+3.Months
+	Brigide
+	Imbolka
+	Floralis
+	Lithara
+	Heliax
+	Aestium
+	Mabonel
+	Ceresio
+	Yulith
+	Hibernis
+
+4. Days of the week
+Solthos
+Morthos
+Blazthos
+Fenthos
+Cynthos
+Calthos
+Astrathos
+Wispthos
+Helthos
+Eththos
+
+5.Seasons
+Thawborn 38
+Seedwake 37
+Bloomcrest 38
+Sunreach 37
+Amberwane 38
+Leaffall 37
+Frostfell 38
+Voidgleam 37
