@@ -1,4 +1,4 @@
-Duskbourne Divine Implementation Plan
+- [ X ] Update folder_structure.txt with missing descriptions
 
 1. Core Framework Setup [  ]
 [  ] Initialize project structure
@@ -10,8 +10,8 @@ Duskbourne Divine Implementation Plan
 [  ] Implement tectonic plate simulation
 [  ] Create elevation and terrain generation
 [  ] Develop climate and weather systems
-[  ] Generate biomes based on environmental factors
 [  ] Implement water systems (rivers, lakes)
+[  ] Generate biomes based on environmental factors
 
 3. Entity Components [  ]
 [  ] Implement component system architecture

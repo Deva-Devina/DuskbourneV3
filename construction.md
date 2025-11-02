@@ -81,7 +81,7 @@ pip install scikit-learn spacy networkx
 
 ```python
 # Test key imports
-python -c "import pygame, pymunk, simpy, mesa; print('Core dependencies installed successfully')"
+python -c "import pygame, pymunk, simpy, mesa; esper; print('Core dependencies installed successfully')"
 ```
 
 ## Step 3: Understanding the Project Structure

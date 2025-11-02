@@ -4,77 +4,128 @@ source/main.py
 source/archives/
 source/archives/__init__.py
 source/archives/chronicle.py
+"""Records all events, actions, and occurrences within the simulation."""
 source/archives/codex.py
+"""Handles saving and loading the full state of the world and its entities."""
 source/archives/folio.py
+"""Captures incremental snapshots of the simulation at given ticks."""
 source/archives/ledger.py
+"""Summarizes aggregated statistics for agents, systems, and environment."""
 source/archives/reliquary.py
+"""Stores persistent agent memories, learned knowledge, and experiences."""
 source/archives/reverie.py
+"""Allows replaying or visualizing past events for analysis or inspection."""
 source/components/
 source/components/__init__.py
 source/components/agent/
 source/components/agent/__init__.py
 source/components/agent/callings.py
+"""Defines social roles, professions, and vocations for agents."""
 source/components/agent/cognis.py
+"""Contains mental faculties, decision-making logic, and willpower."""
 source/components/agent/corpus.py
+"""Holds physical stats, health, body properties, and needs."""
 source/components/agent/espial.py
+"""Represents perception, awareness, and sensory input."""
 source/components/agent/larder.py
+"""Manages inventory and carried items."""
 source/components/flora/
 source/components/flora/__init__.py
 source/components/flora/bounty.py
+"""Tracks yield, resources, or benefits produced by plants."""
 source/components/flora/radix.py
+"""Represents roots, foundational structure, and growth patterns."""
 source/components/flora/verdancy.py
+"""Tracks vitality, health, and environmental adaptation of plants."""
 source/components/item/
 source/components/item/__init__.py
 source/components/item/fetter.py
+"""Indicates ownership, bindings, or agent-item relationships."""
 source/components/item/form.py
+"""Defines shape, physical attributes, and structural data of items."""
 source/components/item/imprint.py
+"""Stores magical, historical, or special properties of items."""
 source/components/liquid/
 source/components/liquid/__init__.py
 source/components/liquid/essence.py
+"""Captures core properties and intrinsic nature of the liquid."""
 source/components/liquid/flow.py
+"""Represents movement, currents, or interactions with surfaces."""
 source/components/liquid/temper.py
+"""Tracks chemical, magical, or behavioral characteristics of liquids."""
 source/components/mineral/
 source/components/mineral/__init__.py
 source/components/mineral/centre.py
+"""Represents the core or heart of the mineral."""
 source/components/mineral/resonance.py
+"""Tracks hardness, vibrations, or energy-based properties."""
 source/components/mineral/strata.py
+"""Represents layers, composition, and formation history of the mineral."""
 source/entities/
 source/entities/__init__.py
 source/entities/agent.py
+"""Defines the Agent entity by combining its modular components."""
 source/entities/flora.py
+"""Defines the Flora entity composed of its botanical components."""
 source/entities/items.py
+"""Defines generic Item entities constructed from components."""
 source/entities/liquid.py
+"""Defines Liquid entities using their component structure."""
 source/entities/mineral.py
+"""Defines Mineral entities from core components."""
 source/environment/
 source/environment/__init__.py
 source/environment/crucible.py
+"""Central hub of environmental interactions and global state."""
 source/environment/expanse.py
+"""Represents the simulated space or world layout."""
 source/environment/physics.py
+"""Governs physical laws, collisions, and forces."""
 source/environment/portents.py
+"""Tracks events, omens, or stochastic phenomena in the world."""
 source/environment/tempest.py
+"""Manages weather, storms, and climatic effects."""
 source/systems/
 source/systems/__init__.py
 source/systems/aether.py
+"""Dispatcher of events, the unseen breath that carries signals between all systems."""
 source/systems/ascendance.py
+"""Governs skill growth, evolution, and improvement of agents over time."""
 source/systems/concord.py
+"""Handles crafting, synthesis, and the creation of new forms from components."""
 source/systems/conflux.py
+"""Manages flows, rivers, currents, and resource interactions throughout the world."""
 source/systems/dissolution.py
+"""Oversees erosion, decay, and natural degradation of entities and environment."""
 source/systems/noesis.py
+"""Processes cognition, decision-making, and AI behaviors for agents."""
 source/systems/praxis.py
-source/systems/pulse.py
+"""Executes actions, applying agent intent to the world with precision."""
 source/systems/toil.py
+"""Governs labor, professions, social structures, and societal interactions."""
 source/utilities/
 source/utilities/__init__.py
 source/utilities/axioms.py
+"""Stores constants and immutable values for the simulation."""
 source/utilities/grimoire.py
+"""Contains recipes, crafting formulas, and combinatorial rules."""
 source/utilities/incantations.py
+"""Unit tests and validation routines for the simulation."""
 source/utilities/rites.py
+"""Helper functions and small utilities used across modules."""
 source/utilities/scrying.py
+"""Tools for debugging, visualization, or inspection of simulation state."""
 source/utilities/tome.py
+"""Configuration parameters and world initialization data."""
 source/visuals/
 source/visuals/__init__.py
 source/visuals/auras.py
+"""Handles particle effects, lighting, and magical/environmental visuals."""
 source/visuals/focus.py
+"""Manages camera movement, viewport, and scene focus."""
 source/visuals/sigils.py
+"""Draws UI elements, HUD, and information glyphs."""
 source/visuals/veil.py
+"""Renders the world, entities, and overall visuals to the screen."""
 source/visuals/visage.py
+"""Manages sprites, animations, and entity appearances."""
